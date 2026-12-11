@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Design system - Sanjay Sen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/case.css">
+  <style>
+    /* Page-only helpers for showing the system. Not part of the site's styles. */
+    .ds-grid { display: grid; gap: clamp(16px, 2vw, 28px); padding: 0 var(--pad); }
+    .ds-grid.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ds-grid.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ds-grid.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sw { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+    .sw i { display: block; height: 96px; }
+    .sw div { padding: 14px 16px; display: grid; gap: 4px; }
+    .sw b { font-size: 15px; font-weight: 600; }
+    .sw code, .ds-code { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+    .ds-row { display: grid; grid-template-columns: 220px 1fr; gap: var(--gut); align-items: baseline; padding: 28px var(--pad); border-top: 1px solid var(--line); }
+    .ds-row:last-child { border-bottom: 1px solid var(--line); }
+    .ds-row .ds-code { line-height: 1.5; }
+    .ds-space { display: grid; grid-template-columns: 220px 1fr; gap: var(--gut); align-items: center; padding: 18px var(--pad); border-top: 1px solid var(--line); }
+    .ds-space span.bar { display: block; height: 14px; background: var(--accent); border-radius: 4px; opacity: .85; }
+    .ds-demo { margin: 0 var(--pad); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #fff; }
+    .ds-demo + .ds-demo { margin-top: 20px; }
+    .ds-demo .ds-cap { display: flex; justify-content: space-between; gap: 16px; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+    .ds-demo .ds-body { padding: clamp(20px, 2.5vw, 36px); }
+    .ds-demo .ds-body.flush { padding: 0; }
+    .ds-rules { padding: 0 var(--pad); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); }
+    .ds-rules ul { list-style: none; display: grid; gap: 12px; }
+    .ds-rules li { padding-left: 28px; position: relative; font-size: 17px; line-height: 1.45; color: var(--muted); }
+    .ds-rules .do li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 600; }
+    .ds-rules .dont li::before { content: "✕"; position: absolute; left: 0; color: #c0503c; font-weight: 600; }
+    .ds-rules h3 { font-size: 20px; font-weight: 600; margin-bottom: 16px; }
+    .ds-toc { display: flex; flex-wrap: wrap; gap: 8px; margin-top: clamp(28px, 3vw, 40px); }
+    .ds-toc a { font-family: var(--mono); font-size: 13px; color: var(--muted); border: 1px solid var(--line-2); border-radius: 99px; padding: 6px 12px; }
+    .ds-toc a:hover { border-color: var(--accent); color: var(--text); }
+    @media (max-width: 900px) {
+      .ds-grid.c4, .ds-grid.c3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ds-row, .ds-space, .ds-rules, .ds-grid.c2 { grid-template-columns: 1fr; gap: 10px; }
+    }
+    @media (max-width: 600px) { .ds-grid.c4, .ds-grid.c3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body data-page="none">
+
+<!-- Not linked from the site. Reference for anyone (or any agent) building pages. -->
+<header class="cs-head">
+  <div class="tag">Design system · v1 · December 2026</div>
+  <h1>Quiet canvas, <span class="accent">one signal colour.</span></h1>
+  <p class="cs-lede">The rules behind sanjaysen.me: white space, near-black type, warm greys and a single cyan accent. Everything on this page is rendered with the site’s own stylesheet, so what you see is what ships.</p>
+  <nav class="ds-toc" aria-label="Sections">
+    <a href="#principles">Principles</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#space">Space and rhythm</a><a href="#layout">Layout</a><a href="#components">Components</a><a href="#motion">Motion</a><a href="#voice">Voice</a><a href="#files">Files</a>
+  </nav>
+</header>
+
+<section class="section compact resume-band" id="principles">
+  <div class="tag">Principles</div>
+  <div class="cs-grid g4">
+    <div class="cs-card"><span class="k">01</span><h3>Type does the work</h3><p>Large, tight headings carry the page. No decorative graphics, icons or gradients.</p></div>
+    <div class="cs-card"><span class="k">02</span><h3>One accent, used sparingly</h3><p>Cyan marks the second half of a headline, the active nav item, hovers and numbers. Amber is kept for open issues. Never body text.</p></div>
+    <div class="cs-card"><span class="k">03</span><h3>Rhythm over decoration</h3><p>Three spacing variables set every section. Thin lines and a grey band separate content.</p></div>
+    <div class="cs-card"><span class="k">04</span><h3>Calm motion</h3><p>Content rises in once, on one easing curve. Hovers fill from below. Nothing loops but the logo marquee.</p></div>
+  </div>
+</section>
+
+<section class="section" id="colour">
+  <div class="tag">Colour</div>
+  <div class="ds-grid c4">
+    <div class="sw"><i style="background:var(--text)"></i><div><b>Ink</b><code>--text · #121111</code><code>Headings, body</code></div></div>
+    <div class="sw"><i style="background:var(--muted)"></i><div><b>Muted</b><code>--muted · #403b3b</code><code>Secondary text, ledes</code></div></div>
+    <div class="sw"><i style="background:#6b6b6b"></i><div><b>Label</b><code>#6b6b6b</code><code>Section tags only</code></div></div>
+    <div class="sw"><i style="background:var(--dim)"></i><div><b>Dim</b><code>--dim · #a7a0a0</code><code>Index numbers, icons</code></div></div>
+    <div class="sw"><i style="background:var(--accent)"></i><div><b>Accent</b><code>--accent · #16cfe4</code><code>Highlights, hovers, numbers</code></div></div>
+    <div class="sw"><i style="background:var(--caution)"></i><div><b>Caution</b><code>--caution · #E4BB16</code><code>Open issues, “Not solved yet”</code></div></div>
+    <div class="sw"><i style="background:var(--bg-2)"></i><div><b>Band</b><code>--bg-2 · #F7F7F7</code><code>Grey sections, hover rows, cards</code></div></div>
+    <div class="sw"><i style="background:var(--line-2)"></i><div><b>Line strong</b><code>--line-2 · #d3cdca</code><code>Button borders, chips</code></div></div>
+    <div class="sw"><i style="background:var(--line)"></i><div><b>Line</b><code>--line · #e6e2df</code><code>Dividers, card borders</code></div></div>
+  </div>
+  <div class="ds-grid c2" style="margin-top:clamp(28px,3vw,44px)">
+    <p class="small muted">The canvas is always white <code class="ds-code">--bg #ffffff</code>. Inside a grey band, hover states and cards turn white instead of grey. Images are greyscale by default so the accent stays the only colour on the page.</p>
+    <p class="small muted">Cyan on white is low contrast, so use it only at heading sizes (32px and up), for outlines and fills, or as a hover background behind white or dark text. Never set paragraph text in cyan.</p>
+    <p class="small muted">Amber <code class="ds-code">--caution</code> is the one exception to a single accent. Use it only to mark what is unsolved, open or at risk: a small label and a 3px left bar on a grey card. Never for headlines, buttons, hovers or good news.</p>
+    <div class="unsolved"><div><h4>Review is the next bottleneck</h4><p>Example of the open-issue card: amber bar on a grey card.</p></div></div>
+  </div>
+</section>
+
+<section class="section compact resume-band" id="type">
+  <div class="tag">Type</div>
+  <div style="padding:0 var(--pad) clamp(28px,3vw,40px)" class="small muted">Inter for everything; DM Mono for dates, index numbers, chips and big outline numerals. Body 18px / 1.4. Headings 600 weight with negative tracking.</div>
+  <div class="ds-row"><div class="ds-code">.h-xl<br>40–92px · 600 · −0.035em · 1.0<br>Page titles</div><div class="h-xl">Agents people trust.</div></div>
+  <div class="ds-row"><div class="ds-code">.h-lg<br>32–60px · 600 · −0.03em · 1.02<br>Section headings</div><div class="h-lg">Design-led, <span class="accent">business-backed.</span></div></div>
+  <div class="ds-row"><div class="ds-code">.h-md<br>24–36px · 500 · −0.02em · 1.1<br>Sub-headings, row titles</div><div class="h-md">From setup to review</div></div>
+  <div class="ds-row"><div class="ds-code">.tag<br>15–19px · 500 · 0.12em · caps<br>Section labels</div><div class="tag" style="margin:0">My perspectives · 10 latest</div></div>
+  <div class="ds-row"><div class="ds-code">body<br>18px · 400 · 1.4</div><p>I design AI agents people trust with real work, and help tech companies turn what AI can do into products people use.</p></div>
+  <div class="ds-row"><div class="ds-code">.small.muted<br>18px · 1.45 · #403b3b<br>Ledes, captions</div><p class="small muted">I write about AI agents, product strategy and design leadership.</p></div>
+  <div class="ds-row"><div class="ds-code">mono<br>DM Mono 12–14px<br>Dates, indexes, chips</div><p style="font-family:var(--mono);font-size:13px;color:var(--muted)">NOV 27, 2026 · 6 MIN READ · 01 / 03</p></div>
+  <div class="ds-row"><div class="ds-code">.outline-num<br>DM Mono 300 · 2px accent stroke<br>Facts numerals</div><div class="outline-num" style="font-size:clamp(80px,9vw,140px);-webkit-text-stroke:2px var(--accent)">3<sup>×</sup></div></div>
+</section>
+
+<section class="section" id="space">
+  <div class="tag">Space and rhythm</div>
+  <div style="padding:0 var(--pad) clamp(28px,3vw,40px)" class="small muted">Three variables set the vertical rhythm on every page. Sections sit about 200px apart at 1440px wide. Don’t hard-code section padding; use these.</div>
+  <div class="ds-space"><div class="ds-code">--sec-y<br>clamp(64px, 7vw, 112px)<br>Above and below each section</div><span class="bar" style="width:var(--sec-y)"></span></div>
+  <div class="ds-space"><div class="ds-code">--tag-gap<br>clamp(28px, 3vw, 44px)<br>Section label to content</div><span class="bar" style="width:var(--tag-gap)"></span></div>
+  <div class="ds-space"><div class="ds-code">--page-top<br>clamp(110px, 12vw, 150px)<br>Top of page to first heading</div><span class="bar" style="width:var(--page-top)"></span></div>
+  <div class="ds-space"><div class="ds-code">--pad<br>clamp(20px, 4vw, 56px)<br>Page side padding (centres past 1920px)</div><span class="bar" style="width:var(--pad)"></span></div>
+  <div class="ds-space"><div class="ds-code">--gut<br>clamp(20px, 4vw, 56px)<br>Gaps inside multi-column grids</div><span class="bar" style="width:var(--gut)"></span></div>
+  <div class="ds-space" style="border-bottom:1px solid var(--line)"><div class="ds-code">Radius<br>10px images · 14px cards<br>16px panels · 999px buttons, chips</div><div style="display:flex;gap:14px"><span style="width:56px;height:40px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line)"></span><span style="width:56px;height:40px;border-radius:14px;background:var(--bg-2);border:1px solid var(--line)"></span><span style="width:56px;height:40px;border-radius:16px;background:var(--bg-2);border:1px solid var(--line)"></span><span style="width:80px;height:40px;border-radius:999px;border:1px solid var(--line-2)"></span></div></div>
+</section>
+
+<section class="section compact resume-band" id="layout">
+  <div class="tag">Layout</div>
+  <div class="cs-grid g3">
+    <div class="cs-card"><span class="k">Section</span><h3>&lt;section class="section"&gt;</h3><p>Full-width, white, with a 1px top line. Start with a <code class="ds-code">.tag</code> label. Add <code class="ds-code">compact</code> for tighter content.</p></div>
+    <div class="cs-card"><span class="k">Band</span><h3>.resume-band</h3><p>The grey band. Alternate with white sections; never put two bands next to each other. The band removes the line above the next section.</p></div>
+    <div class="cs-card"><span class="k">Heading + lede</span><h3>Description below the heading</h3><p>Heading on the left, description directly under it, CTA on the right or below. Keep ledes to two lines, about 64 characters wide.</p></div>
+    <div class="cs-card"><span class="k">Two columns</span><h3>Heading left, body right</h3><p>For long reads: <code class="ds-code">.cs-intro</code> or a 1.25fr / 1fr grid. Body paragraphs cap at 650px.</p></div>
+    <div class="cs-card"><span class="k">Breakpoints</span><h3>1100 · 900 · 600px</h3><p>Grids drop to two columns at 1100 and one at 900. Phones get 20px side padding. Nothing may scroll sideways.</p></div>
+    <div class="cs-card"><span class="k">Width</span><h3>Fluid to 1920px</h3><p>Content grows with the window, then centres in a 1920px column. Backgrounds always run full width.</p></div>
+  </div>
+</section>
+
+<section class="section" id="components">
+  <div class="tag">Components</div>
+
+  <div class="ds-demo">
+    <div class="ds-cap"><b class="small">Buttons</b><span class="ds-code">.btn · .btn.solid</span></div>
+    <div class="ds-body" style="display:flex;gap:16px;flex-wrap:wrap">
+      <a class="btn" href="#components">Follow on Medium ↗</a>
+      <a class="btn solid" href="#components">Get in touch →</a>
+    </div>
+  </div>
+
+  <div class="ds-demo">
+    <div class="ds-cap"><b class="small">Work row</b><span class="ds-code">.work-row · grey fill rises on hover</span></div>
+    <div class="ds-body flush" style="padding:0 24px">
+      <a class="work-row" href="#components" style="border-bottom:0"><span class="idx">01</span><span class="h-md">Agent-native platform</span><span class="muted small">hireEZ</span><span class="muted small">2022–2026</span><span class="arrow">→</span></a>
+    </div>
+  </div>
+
+  <div class="ds-demo">
+    <div class="ds-cap"><b class="small">Before and after</b><span class="ds-code">.cs-ba (case.css)</span></div>
+    <div class="ds-body">
+      <div class="cs-ba" style="padding:0">
+        <div class="before"><h3>Before</h3><ul><li>Phone screens, one call at a time</li><li>Notes differ by recruiter</li></ul></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="after"><h3>After</h3><ul><li>A structured screen for everyone</li><li>The same criteria for each candidate</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-demo">
+    <div class="ds-cap"><b class="small">Cards and metrics</b><span class="ds-code">.cs-card · .cs-metric</span></div>
+    <div class="ds-body">
+      <div class="cs-grid g3" style="padding:0">
+        <div class="cs-card"><span class="k">Trust model</span><h3>Notify by default</h3><p>The agent notifies and a person acts.</p></div>
+        <div class="cs-metric"><span class="k">Completion</span><span class="v up">82%</span><p>Of invited candidates finished.</p></div>
+        <div class="cs-metric"><span class="k">What got worse</span><span class="v down">−19 pts</span><p>Shown honestly, in red.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-demo">
+    <div class="ds-cap"><b class="small">Statement band</b><span class="ds-code">.cs-statement · one per page at most</span></div>
+    <div class="ds-body flush">
+      <section class="cs-statement" style="padding:clamp(40px,5vw,72px) 0;border:0"><p>The agent gathers evidence. <span class="w">A person decides.</span></p></section>
+    </div>
+  </div>
+
+  <div class="ds-demo">
+    <div class="ds-cap"><b class="small">Graphic placeholder</b><span class="ds-code">figure.cs-ph · swap for an &lt;img&gt;</span></div>
+    <div class="ds-body" style="max-width:560px">
+      <figure class="cs-ph"><span class="cs-ph-k">Graphic · PDF page 13</span><span class="cs-ph-t">Screenshot: reports on demand from a question</span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section compact resume-band" id="motion">
+  <div class="tag">Motion</div>
+  <div class="cs-grid g4">
+    <div class="cs-card"><span class="k">Easing</span><h3>--ease</h3><p>cubic-bezier(.22, 1, .36, 1) for everything. No bounce.</p></div>
+    <div class="cs-card"><span class="k">Reveal</span><h3>.reveal + .d1–.d3</h3><p>Rises 40px and fades in over 1s, once, when scrolled into view. Stagger with d1–d3 (0.1s steps).</p></div>
+    <div class="cs-card"><span class="k">Hover</span><h3>Fill from below</h3><p>Buttons fill with cyan, rows with grey (white inside a band), over 0.4–0.55s.</p></div>
+    <div class="cs-card"><span class="k">Page change</span><h3>Cyan wipe</h3><p>A full-screen cyan panel slides up on load. Count-up numbers use <code class="ds-code">data-count</code>.</p></div>
+  </div>
+</section>
+
+<section class="section" id="voice">
+  <div class="tag">Voice and content</div>
+  <div class="ds-rules">
+    <div class="do"><h3>Do</h3><ul>
+      <li>Write in first person, past tense for hireEZ (role ended December 2026).</li>
+      <li>Use “ - ” (space, hyphen, space) for a dash.</li>
+      <li>Split headlines in two: plain statement, then the cyan half.</li>
+      <li>Say what a person decides and what the agent does.</li>
+      <li>Label targets as targets and unverified figures as unverified.</li>
+      <li>Keep ledes to two lines.</li>
+    </ul></div>
+    <div class="dont"><h3>Don’t</h3><ul>
+      <li>Use em dashes anywhere on the site.</li>
+      <li>Name colleagues, competitors or tool vendors.</li>
+      <li>Invent testimonials, quotes or metrics.</li>
+      <li>Use amber for anything but open issues, or add other colours, gradients or drop shadows.</li>
+      <li>Show screenshots with real people’s names.</li>
+      <li>Link unlisted pages (case studies, this page) from the nav.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="section compact resume-band" id="files">
+  <div class="tag">Files</div>
+  <div class="cs-table-wrap" style="margin:0 var(--pad)">
+    <table class="cs-table">
+      <thead><tr><th>File</th><th>What it holds</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td>assets/css/style.css</td><td>Tokens (:root), base type, every site component, the rhythm scale at the end</td><td>Append new rules at the end; later rules win</td></tr>
+        <tr><td>assets/css/case.css</td><td>Case-study components (.cs-*)</td><td>Reuse for any long-form page</td></tr>
+        <tr><td>assets/js/main.js</td><td>Nav, footer, reveal, count-up, Medium feed, contact details</td><td>Edit nav and footer here once, not per page</td></tr>
+        <tr><td>.claude/skills/sanjay-site-design</td><td>The skill that teaches Claude these rules</td><td>Update it when this page changes</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
