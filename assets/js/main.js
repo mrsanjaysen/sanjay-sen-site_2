@@ -46,10 +46,16 @@
     `<div class="links" style="display:contents">${navItems.map((n) => link(...n)).join("")}</div>` +
     `<button class="menu-btn" aria-label="Menu">Menu</button>`;
   document.body.prepend(nav);
-  nav.querySelector(".menu-btn").addEventListener("click", (e) => {
-    document.body.classList.toggle("menu-open");
-    e.target.textContent = document.body.classList.contains("menu-open") ? "Close" : "Menu";
-  });
+  const menuBtn = nav.querySelector(".menu-btn");
+  const closeIcon = `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>`;
+  const setMenu = (open) => {
+    document.body.classList.toggle("menu-open", open);
+    menuBtn.innerHTML = open ? closeIcon : "Menu";
+    menuBtn.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    menuBtn.setAttribute("aria-expanded", open);
+  };
+  menuBtn.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
   // On small screens the links need their own block to stack.
   const mq = matchMedia("(max-width: 900px)");
   const fixLinks = () => (nav.querySelector(".links").style.display = mq.matches ? "" : "contents");
@@ -255,71 +261,98 @@
     });
   }
 
-  /* ---------- Medium feed (Perspectives page, AI Practice page) ----------
-     Any element with data-medium gets the latest posts. Options:
-     data-limit="3"   how many to show (default 10)
+  /* ---------- Medium posts (My perspectives, AI Practice, My story) ----------
+     Every post lives in posts.json, which a daily GitHub Action keeps up to date
+     (.github/workflows/medium-posts.yml). Medium's feed only returns the latest 10,
+     so the saved list is what lets the site show and count older posts. The live
+     feed is also read, so a new post appears before the next daily run.
+     Any element with data-medium gets posts. Options:
+     data-limit="3"   how many to show (default: all)
      data-filter="ai|agent"   only posts whose title or tags match (case-insensitive)
      data-featured   make the first post large
      data-offset="1"  skip the first N matching posts
-     data-exclude="slug-text"  leave out posts whose link matches (e.g. one featured by hand) */
+     data-exclude="slug-text"  leave out posts whose link matches (e.g. one featured by hand)
+     An element with id="post-count" shows the total number of posts. */
   const postsEls = [...document.querySelectorAll("[data-medium]")];
   if (postsEls.length) {
     const feed = `https://medium.com/feed/@${SITE.mediumUser}`;
     const strip = (html) => { const d = document.createElement("div"); d.innerHTML = html; return d.textContent.replace(/\s+/g, " ").trim(); };
     const firstImg = (html) => ([...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map((m) => m[1]).find((u) => !/medium\.com\/_\/stat/.test(u))) || "";
     const fmt = (d) => new Date(d.replace(" ", "T")).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" });
-    const mins = (html) => Math.max(1, Math.round(strip(html).split(" ").length / 230));
-    const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const idOf = (link) => (link.match(/-([0-9a-f]{10,})(?:\?|$)/) || [])[1] || link;
+
+    // Turn an rss2json feed item into the same shape as a posts.json entry.
+    const fromFeed = (it) => {
+      const body = it.content || it.description || "";
+      const text = strip(body);
+      const link = it.link.split("?")[0];
+      return {
+        id: idOf(link), title: it.title, link, pubDate: it.pubDate, categories: it.categories || [],
+        excerpt: text.slice(0, 260), minutes: Math.max(1, Math.round(text.split(" ").length / 230)),
+        thumbnail: it.thumbnail && /^https?:/.test(it.thumbnail) ? it.thumbnail : firstImg(body),
+      };
+    };
+    // Saved list plus live feed, newest first; the feed wins for posts in both.
+    const merge = (saved, live) => {
+      const byId = new Map(saved.map((p) => [p.id, p]));
+      live.forEach((p) => byId.set(p.id, { ...byId.get(p.id), ...p, thumbnail: p.thumbnail || (byId.get(p.id) || {}).thumbnail || "" }));
+      return [...byId.values()].sort((a, b) => (a.pubDate < b.pubDate ? 1 : -1));
+    };
 
     const renderOne = (postsEl, all) => {
-      const limit = +postsEl.dataset.limit || 10;
+      const limit = +postsEl.dataset.limit || Infinity;
       const offset = +postsEl.dataset.offset || 0;
       const filter = postsEl.dataset.filter ? new RegExp(postsEl.dataset.filter, "i") : null;
-      const featured = postsEl.hasAttribute("data-featured");
       const exclude = postsEl.dataset.exclude ? new RegExp(postsEl.dataset.exclude, "i") : null;
-      if (exclude) all = all.filter((it) => !exclude.test(it.link));
-      let items = filter ? all.filter((it) => filter.test(it.title + " " + (it.categories || []).join(" "))) : all;
-      if (filter && !items.length) items = all;
-      if (!items.length) throw new Error("empty");
+      const featured = postsEl.hasAttribute("data-featured");
+      let pool = exclude ? all.filter((p) => !exclude.test(p.link)) : all;
+      let items = filter ? pool.filter((p) => filter.test(p.title + " " + p.categories.join(" "))) : pool;
+      if (filter && !items.length) items = pool;
       items = items.slice(offset, offset + limit);
-      postsEl.innerHTML = items.map((it, i) => {
-        const img = it.thumbnail && /^https?:/.test(it.thumbnail) ? it.thumbnail : firstImg(it.content || it.description || "");
-        const body = it.content || it.description || "";
-        return `
-        <a class="post reveal ${featured && i === 0 ? "featured" : ""} ${img ? "" : "no-thumb"}" href="${esc(it.link)}" target="_blank" rel="noopener">
-          <div class="date">${fmt(it.pubDate)}<br>${mins(body)} min read</div>
+      if (!items.length) return;
+      postsEl.innerHTML = items.map((p, i) => `
+        <a class="post reveal ${featured && i === 0 ? "featured" : ""} ${p.thumbnail ? "" : "no-thumb"}" href="${esc(p.link)}" target="_blank" rel="noopener">
+          <div class="date">${fmt(p.pubDate)}<br>${p.minutes} min read</div>
           <div>
-            <h3>${esc(it.title)}</h3>
-            <p>${esc(strip(body).slice(0, 260))}</p>
-            <div class="chips">${(it.categories || []).slice(0, 4).map((c) => `<span>${esc(c)}</span>`).join("")}</div>
+            <h3>${esc(p.title)}</h3>
+            <p>${esc(p.excerpt)}</p>
+            <div class="chips">${p.categories.slice(0, 4).map((c) => `<span>${esc(c)}</span>`).join("")}</div>
           </div>
-          <div class="thumb">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : ""}</div>
-        </a>`;
-      }).join("");
-      const count = document.querySelector("#post-count");
-      if (count) count.textContent = String(items.length).padStart(2, "0");
+          <div class="thumb">${p.thumbnail ? `<img src="${esc(p.thumbnail)}" alt="" loading="lazy">` : ""}</div>
+        </a>`).join("");
       observe(postsEl);
     };
-    const render = (all) => postsEls.forEach((el) => renderOne(el, all));
 
-    // Medium's RSS doesn't allow browser requests from other sites, so it's read through rss2json.
-    // Results are cached for an hour to stay inside the free tier.
+    let saved = [], live = [], shown = "";
+    const render = () => {
+      const all = merge(saved, live);
+      const key = JSON.stringify(all);
+      if (!all.length || key === shown) return;
+      shown = key;
+      postsEls.forEach((el) => renderOne(el, all));
+      const count = document.querySelector("#post-count");
+      if (count) count.textContent = all.length;
+    };
+    const fail = () => {
+      if (shown) return;
+      postsEls.forEach((el) => el.innerHTML = `<div class="notes-empty">The latest posts couldn't load just now. <a class="accent" href="${SITE.medium}" target="_blank" rel="noopener">Read them on Medium →</a></div>`);
+    };
+
+    // Medium's RSS can't be read from a browser on another site, so it goes through rss2json
+    // (which refreshes about once an hour). The last copy is kept so pages draw instantly.
     const CACHE = "ss-medium-cache";
-    const cached = JSON.parse(localStorage.getItem(CACHE) || "null");
-    if (cached && Date.now() - cached.t < 3600e3) render(cached.items);
-    else {
-      fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed)}`)
-        .then((r) => r.json())
-        .then((d) => {
-          if (d.status !== "ok") throw new Error(d.message);
-          localStorage.setItem(CACHE, JSON.stringify({ t: Date.now(), items: d.items }));
-          render(d.items);
-        })
-        .catch(() => {
-          if (cached) return render(cached.items);
-          postsEls.forEach((postsEl) => postsEl.innerHTML = `<div class="notes-empty">The latest posts couldn't load just now. <a class="accent" href="${SITE.medium}" target="_blank" rel="noopener">Read them on Medium →</a></div>`);
-        });
-    }
+    try { const c = JSON.parse(localStorage.getItem(CACHE) || "null"); if (c && c.items) live = c.items.map(fromFeed); } catch (e) {}
+    const savedReq = fetch("posts.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { saved = d; render(); }).catch(() => {});
+    const liveReq = fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed)}`)
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.status !== "ok") throw new Error(d.message);
+        localStorage.setItem(CACHE, JSON.stringify({ t: Date.now(), items: d.items }));
+        live = d.items.map(fromFeed);
+        render();
+      }).catch(() => {});
+    Promise.all([savedReq, liveReq]).then(() => { render(); if (!shown) fail(); });
   }
 
   /* ---------- contact: copy to clipboard ---------- */
