@@ -31,9 +31,10 @@
   /* ---------- nav + footer ---------- */
   const navItems = [
     ["work.html", "Work", "work"],
-    ["profile.html", "Profile", "profile"],
+    ["my-story.html", "My story", "profile"],
     ["ai-practice.html", "AI Practice", "ai"],
-    ["notes.html", "My perspectives", "notes"],
+    ["my-perspectives.html", "My perspectives", "notes"],
+    ["resume.html", "Resume", "resume"],
     ["contact.html", "Contact", "contact"],
   ];
   const link = (href, label, key) =>
@@ -70,11 +71,11 @@
           <div class="tag reveal">Contact</div>
           <h2 class="h-xl" data-lines="0.2">Building an agent?<br><span class="accent">Let’s talk.</span></h2>
         </div>
-        <p class="muted reveal d2">Are you building a product around an AI agent, moving an existing platform to one, or trying to decide how much your agent should do on its own? I can help with both the strategy and the hands-on design. I’m open to leadership roles, as well as fractional and advisory work.</p>
+        <p class="muted reveal d2">From strategy to hands-on design, I help teams build AI agents people trust. Open to leadership, fractional and advisory roles.</p>
       </div>
       <div class="contact-grid">
-        <a class="c-item reveal" href="mailto:${SITE.email}"><span class="tag">Email</span><span class="val">${SITE.email}</span><span class="small muted">The best way to reach me about roles · ${copy(SITE.email)}</span><span class="go">→</span></a>
-        <a class="c-item reveal d1" href="${SITE.phoneHref}"><span class="tag">Phone</span><span class="val">${SITE.phone}</span><span class="small muted">I’m on Eastern Time · ${copy(SITE.phone)}</span><span class="go">→</span></a>
+        <a class="c-item reveal" href="mailto:${SITE.email}" target="_blank" rel="noopener"><span class="tag">Email</span><span class="val">${SITE.email}</span><span class="small muted">The best way to reach me about roles</span><span class="go">→</span></a>
+        <a class="c-item reveal d1" href="${SITE.phoneHref}"><span class="tag">Phone</span><span class="val">${SITE.phone}</span><span class="small muted">I’m on Eastern Time</span><span class="go">→</span></a>
         <a class="c-item reveal" href="${SITE.linkedin}" target="_blank" rel="noopener"><span class="tag">LinkedIn</span><span class="val">in/sensanjay</span><span class="small muted">My career, recommendations and updates</span><span class="go">↗</span></a>
         <a class="c-item reveal d1" href="${SITE.instagram}" target="_blank" rel="noopener"><span class="tag">Instagram</span><span class="val">@sencanvasstudio</span><span class="small muted">My paintings, sketches and pyrography</span><span class="go">↗</span></a>
       </div>
@@ -214,6 +215,7 @@
     const unlock = () => {
       document.body.classList.add("unlocked");
       document.querySelectorAll("[data-file]").forEach((a) => (a.href = a.dataset.file));
+      document.querySelectorAll("iframe[data-src]").forEach((f) => (f.src = f.dataset.src));
       observe(document.querySelector(".vault"));
       scrollTo(0, 0);
       onScroll();
@@ -225,6 +227,14 @@
     };
     if (sessionStorage.getItem(KEY) === WORK_HASH) unlock();
     const msg = gate.querySelector(".gate-msg"), input = gate.querySelector("input");
+    const eyeBtn = gate.querySelector(".pw-toggle");
+    if (eyeBtn) eyeBtn.addEventListener("click", () => {
+      const show = input.type === "password";
+      input.type = show ? "text" : "password";
+      eyeBtn.setAttribute("aria-pressed", show);
+      eyeBtn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      input.focus();
+    });
     gate.addEventListener("submit", async (e) => {
       e.preventDefault();
       const h = await sha(input.value.trim());
@@ -249,29 +259,34 @@
      Any element with data-medium gets the latest posts. Options:
      data-limit="3"   how many to show (default 10)
      data-filter="ai|agent"   only posts whose title or tags match (case-insensitive)
-     data-featured   make the first post large */
-  const postsEl = document.querySelector("[data-medium]");
-  if (postsEl) {
+     data-featured   make the first post large
+     data-offset="1"  skip the first N matching posts
+     data-exclude="slug-text"  leave out posts whose link matches (e.g. one featured by hand) */
+  const postsEls = [...document.querySelectorAll("[data-medium]")];
+  if (postsEls.length) {
     const feed = `https://medium.com/feed/@${SITE.mediumUser}`;
     const strip = (html) => { const d = document.createElement("div"); d.innerHTML = html; return d.textContent.replace(/\s+/g, " ").trim(); };
-    const firstImg = (html) => (html.match(/<img[^>]+src="([^"]+)"/) || [])[1] || "";
+    const firstImg = (html) => ([...html.matchAll(/<img[^>]+src="([^"]+)"/g)].map((m) => m[1]).find((u) => !/medium\.com\/_\/stat/.test(u))) || "";
     const fmt = (d) => new Date(d.replace(" ", "T")).toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric" });
     const mins = (html) => Math.max(1, Math.round(strip(html).split(" ").length / 230));
     const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-    const limit = +postsEl.dataset.limit || 10;
-    const filter = postsEl.dataset.filter ? new RegExp(postsEl.dataset.filter, "i") : null;
-    const featured = postsEl.hasAttribute("data-featured");
-    const render = (all) => {
+    const renderOne = (postsEl, all) => {
+      const limit = +postsEl.dataset.limit || 10;
+      const offset = +postsEl.dataset.offset || 0;
+      const filter = postsEl.dataset.filter ? new RegExp(postsEl.dataset.filter, "i") : null;
+      const featured = postsEl.hasAttribute("data-featured");
+      const exclude = postsEl.dataset.exclude ? new RegExp(postsEl.dataset.exclude, "i") : null;
+      if (exclude) all = all.filter((it) => !exclude.test(it.link));
       let items = filter ? all.filter((it) => filter.test(it.title + " " + (it.categories || []).join(" "))) : all;
       if (filter && !items.length) items = all;
       if (!items.length) throw new Error("empty");
-      items = items.slice(0, limit);
+      items = items.slice(offset, offset + limit);
       postsEl.innerHTML = items.map((it, i) => {
         const img = it.thumbnail && /^https?:/.test(it.thumbnail) ? it.thumbnail : firstImg(it.content || it.description || "");
         const body = it.content || it.description || "";
         return `
-        <a class="post reveal ${featured && i === 0 ? "featured" : ""}" href="${esc(it.link)}" target="_blank" rel="noopener">
+        <a class="post reveal ${featured && i === 0 ? "featured" : ""} ${img ? "" : "no-thumb"}" href="${esc(it.link)}" target="_blank" rel="noopener">
           <div class="date">${fmt(it.pubDate)}<br>${mins(body)} min read</div>
           <div>
             <h3>${esc(it.title)}</h3>
@@ -285,6 +300,7 @@
       if (count) count.textContent = String(items.length).padStart(2, "0");
       observe(postsEl);
     };
+    const render = (all) => postsEls.forEach((el) => renderOne(el, all));
 
     // Medium's RSS doesn't allow browser requests from other sites, so it's read through rss2json.
     // Results are cached for an hour to stay inside the free tier.
@@ -301,7 +317,7 @@
         })
         .catch(() => {
           if (cached) return render(cached.items);
-          postsEl.innerHTML = `<div class="notes-empty">The latest posts couldn't load just now. <a class="accent" href="${SITE.medium}" target="_blank" rel="noopener">Read them on Medium →</a></div>`;
+          postsEls.forEach((postsEl) => postsEl.innerHTML = `<div class="notes-empty">The latest posts couldn't load just now. <a class="accent" href="${SITE.medium}" target="_blank" rel="noopener">Read them on Medium →</a></div>`);
         });
     }
   }
@@ -351,7 +367,7 @@
 
 
   /* ---------- skills wheel (Profile, "My approach") ----------
-     Data lives in <script id="wheel-data"> on profile.html. */
+     Data lives in <script id="wheel-data"> on my-story.html. */
   const wheelEl = document.querySelector("[data-wheel]");
   const wheelData = document.getElementById("wheel-data");
   if (wheelEl && wheelData) {
@@ -431,4 +447,24 @@
     legend.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => select(+b.dataset.i)));
   }
 
+})();
+
+/* How I decide (home): keep the "+" midway between the end of the Design text and the start of the Business column */
+(() => {
+  const cols = document.querySelector(".dc-cols");
+  if (!cols) return;
+  const plus = cols.querySelector(".dc-plus"), [left, right] = cols.querySelectorAll(".dc-col");
+  const place = () => {
+    plus.style.translate = "0 0";
+    if (innerWidth <= 900) return;
+    const r = document.createRange();
+    const textR = Math.max(...[...left.querySelectorAll("h3, dd")].map((e) => { r.selectNodeContents(e); return r.getBoundingClientRect().right; }));
+    const mid = (textR + right.getBoundingClientRect().left) / 2;
+    const p = plus.getBoundingClientRect();
+    plus.style.translate = `${Math.round(mid - (p.left + p.width / 2))}px 0`;
+  };
+  addEventListener("load", place);
+  addEventListener("resize", place);
+  if (document.fonts) document.fonts.ready.then(place);
+  place();
 })();

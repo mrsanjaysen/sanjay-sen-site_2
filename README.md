@@ -5,8 +5,9 @@ Plain HTML, CSS and JavaScript. No build step.
 ## Pages
 - `index.html`: home
 - `work.html`: password-protected downloads (portfolio and resume)
-- `profile.html`: profile, experience, awards, facts, resume download, art
-- `notes.html`: Perspectives, pulled live from medium.com/@sanjaysen
+- `my-story.html`: profile, experience, awards, facts, resume download, art
+- `my-perspectives.html`: Perspectives, pulled live from medium.com/@sanjaysen
+- `resume.html`: the resume as a web page. The same resume is also on `work.html`; edit both.
 - `contact.html`: email, phone, LinkedIn, Instagram
 
 The nav and footer are added by `assets/js/main.js`, so edit them there once.
