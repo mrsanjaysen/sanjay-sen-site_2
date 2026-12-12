@@ -30,7 +30,7 @@
 
   /* ---------- nav + footer ---------- */
   const navItems = [
-    ["work.html", "Work", "work"],
+    ["my-work.html", "My work", "work"],
     ["my-story.html", "My story", "profile"],
     ["ai-practice.html", "AI Practice", "ai"],
     ["my-perspectives.html", "My perspectives", "notes"],
