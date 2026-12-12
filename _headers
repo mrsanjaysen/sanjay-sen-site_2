@@ -1,0 +1,6 @@
+/assets/js/*
+  Cache-Control: no-cache
+/assets/css/*
+  Cache-Control: no-cache
+/posts.json
+  Cache-Control: no-cache
