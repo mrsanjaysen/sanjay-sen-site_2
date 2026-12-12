@@ -1,0 +1,53 @@
+name: Sync Medium posts
+
+# Once a day, save any new Medium posts to posts.json so the site can list
+# every post (Medium's feed only shows the latest 10). Can also be run by hand
+# from the Actions tab.
+on:
+  schedule:
+    - cron: "15 11 * * *"   # 11:15 UTC, around 6-7am Eastern
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: medium-posts
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Update posts.json from the Medium feed
+        id: update
+        run: |
+          out=$(python3 .github/scripts/update_posts.py)
+          echo "$out"
+          if [ "$out" = "changed" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Commit the new list
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posts.json
+          git commit -m "Update Medium posts list"
+          git push
+
+      # A commit made by this workflow doesn't start the normal deploy workflow,
+      # so it publishes the site itself, the same way deploy.yaml does.
+      - name: Deploy to Cloudflare Pages
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          npx wrangler@latest pages deploy . \
+            --project-name=sanjaysportfolio \
+            --branch=main
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
