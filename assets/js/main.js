@@ -1,7 +1,7 @@
 /* Sanjay Sen - site behaviour */
 (() => {
   const SITE = {
-    email: "mrsanjaysen@gmail.com",
+    email: "contact@sanjaysen.me",
     phone: "+1 416 818 3634",
     phoneHref: "tel:+14168183634",
     linkedin: "https://www.linkedin.com/in/sensanjay/",
