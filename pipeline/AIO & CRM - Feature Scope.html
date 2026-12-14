@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI in interviews — Feature Scope (AIO & CRM)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #1E2A3A;
+    --orange: #FF7C37;
+    --gold: #FFC021;
+    --navy: #00154D;
+    --dark-text: #222222;
+    --body-text: #3C3C3C;
+    --muted: #6F777B;
+    --light-gray: #F5F5F5;
+    --line: #EAEAEA;
+    --white: #FFFFFF;
+    --green: #1F8A5B;
+    --red: #C0392B;
+    --amber: #B7791F;
+    --blue: #0071C5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--white);
+    color: var(--body-text);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 960px; margin: 0 auto; background: var(--white); }
+
+  /* HEADER */
+  .header { display: flex; align-items: center; justify-content: space-between; padding: 28px 48px 16px; border-bottom: 1px solid var(--line); }
+  .header img.logo { width: 104px; height: auto; }
+  .header .doc-meta { font-size: 11px; color: var(--muted); text-align: right; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* PILL */
+  .pill { display: inline-block; white-space: nowrap; background: var(--orange); color: var(--white); font-size: 10px; font-weight: 700; letter-spacing: 3px; padding: 5px 14px; border-radius: 999px; text-transform: uppercase; }
+
+  /* HERO */
+  .hero { padding: 36px 48px 26px; }
+  .hero .pill { margin-bottom: 16px; }
+  .hero h1 { font-size: 34px; font-weight: 700; color: var(--dark-text); line-height: 1.15; margin-bottom: 8px; }
+  .hero h1 span { color: var(--orange); }
+  .hero .underline { width: 90px; height: 5px; background: var(--orange); border-radius: 4px; margin: 14px 0 18px; }
+  .hero .subtitle { font-size: 15px; color: var(--body-text); max-width: 780px; }
+  .hero .subtitle strong { color: var(--dark-text); }
+
+  /* SOURCE LINK */
+  .source-link { display: inline-flex; align-items: center; gap: 8px; margin: 0 48px; padding: 10px 16px; background: var(--light-gray); border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .3px; color: var(--orange); text-decoration: none; transition: background .15s ease; }
+  .source-link:hover { background: #EFEFF1; }
+  .source-link svg { width: 14px; height: 14px; flex: none; }
+
+  /* SECTION */
+  .section { padding: 26px 48px 6px; }
+  .section .sh { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .section .sn { font-size: 12px; font-weight: 700; color: var(--orange); letter-spacing: 1px; min-width: 26px; }
+  .section h2 { font-size: 20px; font-weight: 700; color: var(--dark-text); }
+  .section p { font-size: 14px; color: var(--body-text); margin-bottom: 10px; }
+  .section p strong { color: var(--dark-text); }
+  .section .lead { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; max-width: 780px; }
+
+  /* STAT CARDS */
+  .sg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .sc { background: var(--light-gray); border-radius: 14px; padding: 18px 20px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .sc-lbl { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
+  .sc-val { font-size: 27px; font-weight: 700; color: var(--dark-text); line-height: 1; margin-bottom: 8px; }
+  .sc-val .u { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .sc-sub { font-size: 12px; color: var(--body-text); line-height: 1.45; }
+
+  /* BADGES */
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; }
+  .b-auto { background: #E3FBF0; color: var(--green); }
+  .b-manual { background: #FFF4DC; color: var(--amber); }
+  .b-partial { background: rgba(255,124,55,0.12); color: #C2410C; }
+  .b-never { background: #FBE9E7; color: var(--red); }
+  .b-native { background: #E7ECF7; color: var(--navy); }
+  .b-blue { background: #E6F0FB; color: var(--blue); }
+  .b-dim { background: #ECECEC; color: var(--muted); }
+
+  code { font-family: 'DM Sans', monospace; font-size: 12.5px; background: rgba(30,42,58,0.06); padding: 1px 6px; border-radius: 4px; color: var(--navy); font-weight: 500; }
+
+  /* PERSONA CARDS */
+  .pg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .pc { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+  .pc.sys { background: #131b2a; border-color: #131b2a; }
+  .pc-tag { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .pc.sys .pc-tag { color: var(--gold); }
+  .pc-name { font-size: 16px; font-weight: 700; color: var(--dark-text); margin-bottom: 4px; }
+  .pc.sys .pc-name { color: var(--white); }
+  .pc-role { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+  .pc.sys .pc-role { color: rgba(255,255,255,0.55); }
+  .pc-body { font-size: 12.5px; color: var(--body-text); line-height: 1.6; }
+  .pc.sys .pc-body { color: #C7CEDA; }
+  .pc-body strong { color: var(--dark-text); }
+  .pc.sys .pc-body strong { color: var(--white); }
+  .pc-goals { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--body-text); line-height: 1.6; }
+  .pc.sys .pc-goals { border-top-color: rgba(255,255,255,0.14); color: #C7CEDA; }
+  .pc-goals b { color: var(--dark-text); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+  .pc.sys .pc-goals b { color: var(--gold); }
+
+  /* TABLE */
+  .tw { background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+  table.t { width: 100%; border-collapse: collapse; }
+  table.t th { text-align: left; padding: 10px 14px; background: var(--light-gray); color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid var(--line); }
+  table.t td { padding: 11px 14px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--body-text); vertical-align: top; }
+  table.t tr:last-child td { border-bottom: none; }
+  table.t td strong { color: var(--dark-text); }
+  table.t td.sm { font-size: 11.5px; color: var(--muted); }
+  table.t td.dim { color: var(--muted); }
+
+  /* UPDATED-CHANGE HIGHLIGHT */
+  .upd { background: #FFF9E3; box-shadow: inset 3px 0 0 #E8B10A; border-radius: 3px; }
+  .upd-tag { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 2px 7px; border-radius: 999px; background: #E8B10A; color: #fff; font-size: 9.5px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase; vertical-align: middle; white-space: nowrap; }
+
+  /* FLOW STEPS */
+  .fs { display: flex; flex-direction: column; }
+  .fsr { display: grid; grid-template-columns: 26px 1fr; gap: 16px; }
+  .fsl { display: flex; flex-direction: column; align-items: center; }
+  .fsc { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,124,55,0.12); color: var(--orange); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .fsk { width: 2px; flex: 1; background: var(--line); min-height: 18px; }
+  .fsb { padding-bottom: 24px; }
+  .fst { font-size: 14.5px; font-weight: 700; color: var(--dark-text); margin-bottom: 7px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .fsp { font-size: 12.5px; color: var(--body-text); line-height: 1.6; margin-bottom: 8px; }
+  .fsp strong { color: var(--dark-text); }
+  .fsa { background: rgba(0,21,77,0.04); border-left: 3px solid var(--navy); border-radius: 0 8px 8px 0; padding: 9px 13px; font-size: 11.5px; color: var(--body-text); line-height: 1.55; }
+  .fsa .lbl { display: inline-flex; align-items: center; gap: 6px; font-size: 9.5px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: var(--navy); margin-right: 6px; }
+  .fsa.ai { background: rgba(255,124,55,0.06); border-left-color: var(--orange); }
+  .fsa.ai .lbl { color: #C2410C; }
+
+  /* USE CASE CARDS */
+  .uc { background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.03); margin-bottom: 14px; }
+  .uc-head { display: flex; align-items: center; gap: 12px; padding: 14px 20px; background: var(--light-gray); border-bottom: 1px solid var(--line); }
+  .uc-id { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--orange); background: rgba(255,124,55,0.12); padding: 5px 9px; border-radius: 6px; white-space: nowrap; }
+  .uc-title { font-size: 15px; font-weight: 700; color: var(--dark-text); flex: 1; }
+  .uc-cols { display: grid; grid-template-columns: 150px 1fr; }
+  .uc-row { display: contents; }
+  .uc-k { padding: 14px 20px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); font-size: 9.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--orange); background: rgba(255,124,55,0.03); }
+  .uc-v { padding: 14px 20px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--body-text); line-height: 1.6; }
+  .uc-v:last-child, .uc-cols .uc-row:last-child .uc-k { border-bottom: none; }
+  .uc-v strong { color: var(--dark-text); }
+  .uc-v ol { margin: 0; padding-left: 18px; }
+  .uc-v ol li { margin-bottom: 5px; }
+  .uc-v ol li:last-child { margin-bottom: 0; }
+
+  /* STATE GRID */
+  .stg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .st { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; background: var(--white); box-shadow: 0 2px 6px rgba(0,0,0,0.03); }
+  .st-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  .st-name { font-size: 13.5px; font-weight: 700; color: var(--dark-text); }
+  .st-code { font-size: 10.5px; color: var(--muted); font-family: monospace; }
+  .st-body { font-size: 12px; color: var(--body-text); line-height: 1.55; }
+  .st-cta { margin-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--blue); }
+
+  /* REQ CHECKLIST */
+  .req { background: var(--light-gray); border-radius: 14px; padding: 18px 22px 20px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .req-h { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .req-n { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--orange); }
+  .req-t { font-size: 15px; font-weight: 700; color: var(--dark-text); }
+  .req ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .req li { display: flex; gap: 11px; font-size: 12.5px; color: var(--body-text); line-height: 1.55; align-items: flex-start; }
+  .req li svg { width: 16px; height: 16px; flex: none; margin-top: 1px; }
+  .req li strong { color: var(--dark-text); }
+
+  /* CALLOUT */
+  .callout { border-radius: 10px; padding: 16px 18px; margin: 14px 0; font-size: 13px; line-height: 1.6; color: var(--body-text); }
+  .callout strong { color: var(--dark-text); }
+  .c-acc { background: rgba(255,124,55,0.08); border-left: 3px solid var(--orange); }
+  .c-gold { background: rgba(255,192,33,0.12); border-left: 3px solid var(--gold); }
+  .c-navy { background: rgba(0,21,77,0.05); border-left: 3px solid var(--navy); }
+  .c-lbl { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 6px; }
+  .c-acc .c-lbl { color: #C2410C; } .c-gold .c-lbl { color: var(--amber); } .c-navy .c-lbl { color: var(--navy); }
+
+  /* DEPENDENCY CARDS */
+  .dg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .dc { background: var(--light-gray); border-radius: 14px; padding: 18px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .dc-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .dc-name { font-size: 14px; font-weight: 700; color: var(--dark-text); }
+  .dc-body { font-size: 12.5px; color: var(--body-text); line-height: 1.6; }
+  .dc-body strong { color: var(--dark-text); }
+
+  /* CHARCOAL BAND */
+  .band { background: var(--charcoal); color: var(--white); padding: 38px 48px 42px; margin-top: 26px; }
+  .band .pill { margin-bottom: 14px; }
+  .band h2 { color: var(--white); font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .band .sub { color: var(--white); opacity: .8; font-size: 13px; margin-bottom: 20px; max-width: 740px; }
+  .ig { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .ic { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 18px 20px; }
+  .ic-tag { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .ic-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .ic-body { font-size: 12.5px; color: #C7CEDA; line-height: 1.6; }
+  .ic-body strong { color: var(--white); }
+  .ic-body code { background: rgba(255,255,255,0.12); color: #FFD9A8; }
+
+  /* FOOTER */
+  .footer { padding: 26px 48px 32px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); }
+  .footer img.logo-sm { width: 64px; height: auto; opacity: .9; }
+  .footer .fm { font-size: 11px; color: var(--muted); letter-spacing: .5px; }
+
+  .exp-tag { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; }
+  .exp-aio { background: rgba(0,21,77,0.08); color: var(--navy); }
+  .exp-crm { background: rgba(255,124,55,0.12); color: #C2410C; }
+  .exp-both { background: #E3FBF0; color: var(--green); }
+
+  @media (max-width: 760px) {
+    .sg, .pg, .stg, .dg, .ig, .uc-cols { grid-template-columns: 1fr; }
+    .uc-k { border-right: none; }
+  }
+</style>
+</head>
+<body>
+<template id="__bundler_thumbnail" data-bg-color="#FF7C37">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect x="360" y="170" width="480" height="600" rx="28" fill="#ffffff"/>
+    <rect x="410" y="225" width="150" height="26" rx="13" fill="#FF7C37"/>
+    <rect x="410" y="285" width="380" height="20" rx="10" fill="#1E2A3A"/>
+    <rect x="410" y="320" width="300" height="20" rx="10" fill="#1E2A3A"/>
+    <rect x="410" y="372" width="90" height="8" rx="4" fill="#FF7C37"/>
+    <rect x="410" y="420" width="380" height="12" rx="6" fill="#EAEAEA"/>
+    <rect x="410" y="448" width="340" height="12" rx="6" fill="#EAEAEA"/>
+    <rect x="410" y="476" width="360" height="12" rx="6" fill="#EAEAEA"/>
+    <rect x="410" y="540" width="175" height="120" rx="14" fill="#F5F5F5"/>
+    <rect x="615" y="540" width="175" height="120" rx="14" fill="#F5F5F5"/>
+    <rect x="432" y="566" width="70" height="10" rx="5" fill="#FF7C37"/>
+    <rect x="637" y="566" width="70" height="10" rx="5" fill="#FF7C37"/>
+    <text x="600" y="730" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="#1E2A3A">Feature Scope</text>
+  </svg>
+</template>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <img class="logo" src="../assets/hireez-wordmark.png" alt="hireEZ">
+    <div class="doc-meta">Feature Scope · PRD · Jun 2026</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="pill">Product Requirements · Engineering Handoff</span>
+    <h1>AI in interviews <span>×</span> the AIO &amp; CRM<br>platform experiences.</h1>
+    <div class="underline"></div>
+    <p class="subtitle">The full use-case scope for EZ Agent across the interview lifecycle — covering the two experiences we ship into: the <strong>AIO experience</strong> (hireEZ is the system of record) and the <strong>CRM Platform user</strong> (an external ATS is the system of record). Personas, end-to-end workflows, twelve detailed use cases, coordination states &amp; edge cases, functional requirements with acceptance criteria, integration dependencies, and what's explicitly out of scope.</p>
+  </div>
+
+  <a class="source-link" href="./AI Interview Pipeline.html" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+    Open the interactive prototype (AIO &amp; CRM tabs)
+  </a>
+
+  <!-- 00 SUMMARY -->
+  <div class="section">
+    <div class="sh"><span class="sn">00</span><h2>Scope at a glance</h2></div>
+    <div class="sg">
+      <div class="sc">
+        <div class="sc-lbl">Experiences</div>
+        <div class="sc-val">2</div>
+        <div class="sc-sub">AIO (hireEZ-native) and CRM Platform (external ATS of record). Shared agent, divergent destinations.</div>
+      </div>
+      <div class="sc">
+        <div class="sc-lbl">Use cases</div>
+        <div class="sc-val">12</div>
+        <div class="sc-sub">UC-01 → UC-12. Each defined as trigger → flow → outcome, tagged to the experience(s) it applies to.</div>
+      </div>
+      <div class="sc">
+        <div class="sc-lbl">System actor</div>
+        <div class="sc-val">EZ&nbsp;Agent</div>
+        <div class="sc-sub">Autonomous scheduling, live capture &amp; transcription, alignment scoring, scorecard pre-fill.</div>
+      </div>
+      <div class="sc">
+        <div class="sc-lbl">ATS write-back</div>
+        <div class="sc-val">Extension</div>
+        <div class="sc-sub">Chrome extension is the committed, ATS-agnostic path &mdash; a copy-assist reference panel, not an automated write. ATS coverage in V1: Greenhouse + Workday.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 PERSONAS -->
+  <div class="section">
+    <div class="sh"><span class="sn">01</span><h2>Personas &amp; actors</h2></div>
+    <p class="lead">Three human actors and one system actor move through these flows. The recruiter persona splits by where their system of record lives — that split is what defines the two experiences.</p>
+    <div class="pg">
+      <div class="pc">
+        <div class="pc-tag">Primary · AIO experience</div>
+        <div class="pc-name">Recruiter — hireEZ-native</div>
+        <div class="pc-role">Runs the full pipeline inside hireEZ</div>
+        <div class="pc-body">Manages candidates, stages and interviews directly in the hireEZ project pipeline. hireEZ is the source of truth; the scorecard and insights live natively in-product.</div>
+        <div class="pc-goals"><b>Goal</b><br>Advance a candidate, let EZ Agent schedule and capture the interview, and review a pre-filled scorecard without leaving hireEZ.</div>
+      </div>
+      <div class="pc">
+        <div class="pc-tag">Primary · CRM Platform user</div>
+        <div class="pc-name">Recruiter / sourcer — ATS of record</div>
+        <div class="pc-role">Lives in an external ATS (e.g. Greenhouse, Oracle)</div>
+        <div class="pc-body">Uses hireEZ as the sourcing + CRM + interview-coordination layer, but the candidate record of truth is the ATS. Interview feedback must end up <strong>back in the ATS</strong>.</div>
+        <div class="pc-goals"><b>Goal</b><br>Coordinate the interview from hireEZ and get the EZ Agent evaluation into the ATS scorecard with minimal manual re-entry.</div>
+      </div>
+      <div class="pc">
+        <div class="pc-tag">Secondary</div>
+        <div class="pc-name">Hiring manager / interviewer</div>
+        <div class="pc-role">Conducts the interview, makes the call</div>
+        <div class="pc-body">Receives the AI-generated summary email after the call, reviews insights, and owns the final hire/advance decision and scorecard verdict.</div>
+        <div class="pc-goals"><b>Goal</b><br>Walk into the interview prepared, and review a trustworthy recap fast enough to decide before the next meeting.</div>
+      </div>
+      <div class="pc sys">
+        <div class="pc-tag">System actor</div>
+        <div class="pc-name">EZ Agent</div>
+        <div class="pc-role">The AI that does the work across both experiences</div>
+        <div class="pc-body">Coordinates scheduling autonomously, optionally joins to transcribe, evaluates the conversation against the scorecard, and produces the alignment verdict + evidence. <strong>Never auto-submits a decision.</strong></div>
+        <div class="pc-goals"><b>Boundaries</b><br>Pre-fills and recommends; a human always reviews and submits. Flags conflicts and gaps for human intervention.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 COMPARISON -->
+  <div class="section">
+    <div class="sh"><span class="sn">02</span><h2>The two experiences, side by side</h2></div>
+    <p class="lead">Same EZ Agent, same interview lifecycle. The difference is the system of record and therefore where feedback lands and how it gets there.</p>
+    <div class="tw">
+      <table class="t">
+        <thead><tr><th style="width:200px">Dimension</th><th>AIO experience</th><th>CRM Platform user</th></tr></thead>
+        <tbody>
+          <tr><td><strong>System of record</strong></td><td>hireEZ pipeline</td><td>External ATS (Greenhouse, Oracle Recruiting Cloud, …)</td></tr>
+          <tr><td><strong>Entry surface</strong></td><td>hireEZ project pipeline with funnel stages</td><td>hireEZ Interviewees table (ATS-stage column, no funnel)</td></tr>
+          <tr><td><strong>Workflow length</strong></td><td>4 steps</td><td>6 steps (adds summary email + view-in-ATS)</td></tr>
+          <tr><td><strong>Scorecard lives in</strong></td><td>hireEZ (native, EZ Agent pre-filled)</td><td>The ATS — manually entered from hireEZ</td></tr>
+          <tr><td><strong>Feedback delivery</strong></td><td>In-product profile &amp; scorecard drawer</td><td>Summary email to interviewer + Chrome extension into the ATS</td></tr>
+          <tr><td><strong>Write-back mechanism</strong></td><td>n/a — already native</td><td><span class="badge b-blue">Chrome extension</span> committed — copy-assist panel · <span class="badge b-dim">ATS API push</span> non-goal<div class="dim" style="margin-top:6px">Panel shows the evaluation beside the ATS scorecard; the recruiter pastes into the ATS's own fields and submits there. No DOM auto-fill, no ATS API write in V1.</div></td></tr>
+          <tr><td><strong>Shared steps</strong></td><td colspan="2" class="dim">Emails sent · live interview capture · EZ Agent insights &amp; alignment scoring are identical across both</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 03 AIO WORKFLOW -->
+  <div class="section">
+    <div class="sh"><span class="sn">03</span><h2>AIO experience — end-to-end workflow</h2></div>
+    <p class="lead">Four steps, entirely inside hireEZ. The hero path: advance a candidate, hand scheduling to EZ Agent, conduct the interview, review the auto-filled scorecard.</p>
+    <div class="fs">
+      <div class="fsr"><div class="fsl"><div class="fsc">1</div><div class="fsk"></div></div>
+        <div class="fsb"><div class="fst">Advance &amp; schedule <span class="badge b-native">Pipeline</span></div>
+          <div class="fsp">Recruiter opens the candidate in the pipeline, clicks <strong>Advance</strong>, selects <strong>Further rounds</strong>, leaves <strong>Invite to interview</strong> on, and clicks <strong>Schedule with AI</strong>. The "What to expect" panel sets expectations; an <strong>AI interview notes</strong> toggle controls whether EZ Agent joins to transcribe.</div>
+          <div class="fsa ai"><span class="lbl">EZ Agent</span>Begins autonomously coordinating availability across candidate + interviewers. Status on the row reads "EZ Agent is collecting availability."</div></div></div>
+      <div class="fsr"><div class="fsl"><div class="fsc">2</div><div class="fsk"></div></div>
+        <div class="fsb"><div class="fst">Emails sent <span class="badge b-native">Outreach</span></div>
+          <div class="fsp">Scheduling and confirmation emails reach the candidate and hiring manager. The <strong>interview questions kit</strong> is available and opens in its own tab for the interviewer to prep.</div>
+          <div class="fsa ai"><span class="lbl">EZ Agent</span>Sends confirmations once a time is locked; surfaces the interview kit tied to the role &amp; round.</div></div></div>
+      <div class="fsr"><div class="fsl"><div class="fsc">3</div><div class="fsk"></div></div>
+        <div class="fsb"><div class="fst">Live interview <span class="badge b-native">Video</span></div>
+          <div class="fsp">The interview happens over video. If EZ Notetaker was left on, EZ Agent joins to capture audio and transcribe in real time.</div>
+          <div class="fsa ai"><span class="lbl">EZ Agent</span>Transcribes the conversation and captures structured notes against the scorecard rubric. Skipped entirely if EZ Notetaker was toggled off.</div></div></div>
+      <div class="fsr"><div class="fsl"><div class="fsc">4</div></div>
+        <div class="fsb"><div class="fst">Post-interview — insights &amp; scorecard <span class="badge b-auto">Auto-filled</span></div>
+          <div class="fsp">The interview is analyzed and tagged (e.g. <strong>High alignment</strong>). Opening the candidate's profile surfaces insights — recommendation, per-competency scores, strengths, watch-outs — and a scorecard <strong>pre-filled by EZ Agent</strong>. The recruiter reviews, adjusts, and submits the verdict.</div>
+          <div class="fsa ai"><span class="lbl">EZ Agent</span>Produces the alignment verdict + evidence and pre-fills every skill match &amp; comment. The overall pass/fail verdict is left blank for the human.</div></div></div>
+    </div>
+  </div>
+
+  <!-- 04 CRM WORKFLOW -->
+  <div class="section">
+    <div class="sh"><span class="sn">04</span><h2>CRM Platform user — end-to-end workflow</h2></div>
+    <p class="lead">Six steps. Steps 2–4 mirror the AIO flow; the CRM path adds an ATS-aware entry table, an interviewer summary email, and the write-back into the ATS.</p>
+    <div class="fs">
+      <div class="fsr"><div class="fsl"><div class="fsc">1</div><div class="fsk"></div></div>
+        <div class="fsb"><div class="fst">Schedule from the Interviewees table <span class="badge b-partial">ATS-integrated</span></div>
+          <div class="fsp">The Interviewees table shows <strong>Candidates · ATS stage · Meeting information · View in ATS</strong> — no hireEZ funnel, because the ATS owns the pipeline. The recruiter clicks <strong>Invite to interview</strong> on a row to launch EZ Agent scheduling. The meeting cell then walks through coordination states (see §06).</div>
+          <div class="fsa ai"><span class="lbl">EZ Agent</span>Collects availability; on success the row flips to <strong>Scheduled · "Scheduled by EZ Agent."</strong></div></div></div>
+      <div class="fsr"><div class="fsl"><div class="fsc">2</div><div class="fsk"></div></div>
+        <div class="fsb"><div class="fst">Emails sent <span class="badge b-dim">Shared with AIO</span></div>
+          <div class="fsp">Identical to AIO step 2 — scheduling/confirmation emails plus the interview questions kit.</div></div></div>
+      <div class="fsr"><div class="fsl"><div class="fsc">3</div><div class="fsk"></div></div>
+        <div class="fsb"><div class="fst">Live interview <span class="badge b-dim">Shared with AIO</span></div>
+          <div class="fsp">Identical to AIO step 3 — video interview, optional EZ Agent transcription.</div></div></div>
+      <div class="fsr"><div class="fsl"><div class="fsc">4</div><div class="fsk"></div></div>
+        <div class="fsb"><div class="fst">Insights &amp; scorecard — recruiter view <span class="badge b-auto">Auto-filled</span></div>
+          <div class="fsp">Row flips to <strong>completed</strong> with a High-alignment tag and a flag chip. <strong>View details</strong> opens insights; <strong>Submit scorecard</strong> opens the EZ-Agent-pre-filled scorecard drawer. Same scoring engine as AIO — but this feedback is destined for the ATS.</div></div></div>
+      <div class="fsr"><div class="fsl"><div class="fsc">5</div><div class="fsk"></div></div>
+        <div class="fsb"><div class="fst">Interview summary email <span class="badge b-blue">Interviewer recap</span></div>
+          <div class="fsp">The hiring manager receives a branded <strong>EZ Agent interview summary</strong> email — recommendation banner, competency assessment with scores, strengths/watch-outs, and outstanding candidate questions. <strong>View full insights</strong> opens the insights workspace (chat + canvas) in a new tab.</div>
+          <div class="fsa ai"><span class="lbl">EZ Agent</span>Generates and sends the recap (from <code>agent@hireez.com</code>) immediately after the interview; promotes the Chrome extension for one-click ATS fill.</div></div></div>
+      <div class="fsr"><div class="fsl"><div class="fsc">6</div></div>
+        <div class="fsb"><div class="fst">View applicant in the ATS <span class="badge b-blue">Chrome extension</span></div>
+          <div class="fsp">From <strong>View in ATS</strong>, the recruiter lands on the applicant in their ATS with the <strong>hireEZ extension</strong> docked as a side panel. The panel carries the full EZ Agent evaluation (alignment, screen analysis, Q&amp;A + transcript). The recruiter either generates per-question scorecard responses to paste in, or clicks <strong>Update in ATS — one click</strong> to write the evaluation &amp; scorecard straight into the ATS, attributed to hireEZ.</div>
+          <div class="fsa"><span class="lbl">Result</span>Synced "Interview feedback" appears on the ATS candidate record with competency ratings and the recommendation.</div></div></div>
+    </div>
+  </div>
+
+  <!-- 05 USE CASES -->
+  <div class="section">
+    <div class="sh"><span class="sn">05</span><h2>Detailed use cases</h2></div>
+    <p class="lead">Each use case: trigger → flow → outcome, with the experience(s) it applies to. <span class="exp-tag exp-aio">AIO</span> <span class="exp-tag exp-crm">CRM</span> <span class="exp-tag exp-both">Both</span></p>
+
+    <div class="uc">
+      <div class="uc-head"><span class="uc-id">UC-01</span><span class="uc-title">Advance candidate &amp; launch AI scheduling</span><span class="exp-tag exp-aio">AIO</span></div>
+      <div class="uc-cols">
+        <div class="uc-row"><div class="uc-k">Trigger</div><div class="uc-v">Recruiter clicks <strong>Advance</strong> on a candidate in the pipeline.</div></div>
+        <div class="uc-row"><div class="uc-k">Flow</div><div class="uc-v"><ol><li>Select <strong>Further rounds</strong> in the stage dropdown.</li><li>Keep <strong>Invite to interview</strong> on; review the interviewer / format / duration / window summary.</li><li>Set <strong>AI interview notes</strong> on or off.</li><li>Click <strong>Schedule with AI</strong>.</li></ol></div></div>
+        <div class="uc-row"><div class="uc-k">Outcome</div><div class="uc-v">Candidate moves to Further rounds; row status becomes <strong>"EZ Agent is collecting availability."</strong> Stage counts update.</div></div>
+      </div>
+    </div>
+
+    <div class="uc">
+      <div class="uc-head"><span class="uc-id">UC-02</span><span class="uc-title">Invite an ATS candidate to interview</span><span class="exp-tag exp-crm">CRM</span></div>
+      <div class="uc-cols">
+        <div class="uc-row"><div class="uc-k">Trigger</div><div class="uc-v">Recruiter clicks <strong>Invite to interview</strong> on a row whose meeting state is <code>not_sent</code>.</div></div>
+        <div class="uc-row"><div class="uc-k">Flow</div><div class="uc-v"><ol><li>Invite drawer opens pre-set to Further rounds.</li><li>Recruiter confirms interview details and triggers EZ Agent.</li></ol></div></div>
+        <div class="uc-row"><div class="uc-k">Outcome</div><div class="uc-v">Meeting cell flips to <code>collecting</code> ("EZ Agent is collecting availability"), then to <code>scheduled</code> once a time is found.</div></div>
+      </div>
+    </div>
+
+    <div class="uc">
+      <div class="uc-head"><span class="uc-id">UC-03</span><span class="uc-title">EZ Agent autonomously schedules &amp; confirms</span><span class="exp-tag exp-both">Both</span></div>
+      <div class="uc-cols">
+        <div class="uc-row"><div class="uc-k">Trigger</div><div class="uc-v">A "Schedule with AI" / "Invite to interview" action completes.</div></div>
+        <div class="uc-row"><div class="uc-k">Flow</div><div class="uc-v"><ol><li>EZ Agent emails/SMSes all guests to collect availability.</li><li>Matches schedules across timezones within the configured window.</li><li>Books the slot and sends confirmations.</li></ol></div></div>
+        <div class="uc-row"><div class="uc-k">Outcome</div><div class="uc-v">Confirmed meeting on the candidate row, labelled <strong>Scheduled by EZ Agent</strong>, with interview-kit link.</div></div>
+      </div>
+    </div>
+
+    <div class="uc">
+      <div class="uc-head"><span class="uc-id">UC-04</span><span class="uc-title">Scheduling conflict → human handoff</span><span class="exp-tag exp-both">Both</span></div>
+      <div class="uc-cols">
+        <div class="uc-row"><div class="uc-k">Trigger</div><div class="uc-v">EZ Agent cannot reconcile availability within the window.</div></div>
+        <div class="uc-row"><div class="uc-k">Flow</div><div class="uc-v"><ol><li>Row shows <strong>"Conflicting schedules"</strong> with guidance to coordinate manually.</li><li>Recruiter uses <strong>Select time manually</strong> to resolve.</li></ol></div></div>
+        <div class="uc-row"><div class="uc-k">Outcome</div><div class="uc-v">Recruiter is notified for intervention; no silent failure. Meeting proceeds once set manually.</div></div>
+      </div>
+    </div>
+
+    <div class="uc">
+      <div class="uc-head"><span class="uc-id">UC-05</span><span class="uc-title">Scheduling link sent, candidate hasn't booked</span><span class="exp-tag exp-both">Both</span></div>
+      <div class="uc-cols">
+        <div class="uc-row"><div class="uc-k">Trigger</div><div class="uc-v">A scheduling link was sent and remains unbooked.</div></div>
+        <div class="uc-row"><div class="uc-k">Flow</div><div class="uc-v">Row reads "Scheduling link sent on {date}. Candidate hasn't scheduled yet." Recruiter clicks <strong>Follow up</strong>.</div></div>
+        <div class="uc-row"><div class="uc-k">Outcome</div><div class="uc-v">A follow-up nudge is sent / queued; state persists until the candidate books.</div></div>
+      </div>
+    </div>
+
+    <div class="uc">
+      <div class="uc-head"><span class="uc-id">UC-06</span><span class="uc-title">EZ Agent joins &amp; transcribes the interview</span><span class="exp-tag exp-both">Both</span></div>
+      <div class="uc-cols">
+        <div class="uc-row"><div class="uc-k">Trigger</div><div class="uc-v">Interview starts with <strong>EZ Notetaker</strong> enabled.</div></div>
+        <div class="uc-row"><div class="uc-k">Flow</div><div class="uc-v"><ol><li>EZ Agent joins the video call.</li><li>Captures audio and transcribes live.</li><li>Maps content to the scorecard competencies.</li></ol></div></div>
+        <div class="uc-row"><div class="uc-k">Outcome</div><div class="uc-v">A timestamped transcript + structured notes object ready for scoring. If EZ Notetaker was off, the interview is private and unrecorded.</div></div>
+      </div>
+    </div>
+
+    <div class="uc">
+      <div class="uc-head"><span class="uc-id">UC-07</span><span class="uc-title">Generate post-interview insights &amp; alignment verdict</span><span class="exp-tag exp-both">Both</span></div>
+      <div class="uc-cols">
+        <div class="uc-row"><div class="uc-k">Trigger</div><div class="uc-v">Interview ends and processing completes.</div></div>
+        <div class="uc-row"><div class="uc-k">Flow</div><div class="uc-v"><ol><li>EZ Agent evaluates transcript against the scorecard.</li><li>Produces an alignment verdict (e.g. High alignment), per-competency match + score, strengths, watch-outs, outstanding items.</li></ol></div></div>
+        <div class="uc-row"><div class="uc-k">Outcome</div><div class="uc-v">Insights surfaced on the profile/row; alignment tag visible in the pipeline/table.</div></div>
+      </div>
+    </div>
+
+    <div class="uc">
+      <div class="uc-head"><span class="uc-id">UC-08</span><span class="uc-title">Review &amp; submit the auto-filled scorecard</span><span class="exp-tag exp-aio">AIO</span></div>
+      <div class="uc-cols">
+        <div class="uc-row"><div class="uc-k">Trigger</div><div class="uc-v">Recruiter opens the scorecard from the candidate profile.</div></div>
+        <div class="uc-row"><div class="uc-k">Flow</div><div class="uc-v"><ol><li>Each skill shows a match level + EZ Agent comment, pre-filled.</li><li>Recruiter edits any field.</li><li>Recruiter selects the overall verdict (required) and submits.</li></ol></div></div>
+        <div class="uc-row"><div class="uc-k">Outcome</div><div class="uc-v">Scorecard submitted natively in hireEZ. Submit is disabled until a verdict is chosen.</div></div>
+      </div>
+    </div>
+
+    <div class="uc">
+      <div class="uc-head"><span class="uc-id">UC-09</span><span class="uc-title">Query the interview via the insights workspace</span><span class="exp-tag exp-both">Both</span></div>
+      <div class="uc-cols">
+        <div class="uc-row"><div class="uc-k">Trigger</div><div class="uc-v">User clicks <strong>View full insights</strong> (email) or opens insights from the profile.</div></div>
+        <div class="uc-row"><div class="uc-k">Flow</div><div class="uc-v"><ol><li>Workspace opens with context rail, chat, and a canvas document.</li><li>User asks suggested or free-form questions ("What should we probe next round?").</li><li>EZ Agent answers grounded in transcript + scorecard.</li></ol></div></div>
+        <div class="uc-row"><div class="uc-k">Outcome</div><div class="uc-v">Interactive evaluation; canvas holds the structured insights doc, downloadable.</div></div>
+      </div>
+    </div>
+
+    <div class="uc">
+      <div class="uc-head"><span class="uc-id">UC-10</span><span class="uc-title">Send interview summary email to the interviewer</span><span class="exp-tag exp-crm">CRM</span></div>
+      <div class="uc-cols">
+        <div class="uc-row"><div class="uc-k">Trigger</div><div class="uc-v">Insights generation completes for an interview with a hiring-manager interviewer.</div></div>
+        <div class="uc-row"><div class="uc-k">Flow</div><div class="uc-v"><ol><li>EZ Agent composes the branded recap from the evaluation.</li><li>Email lands in the interviewer's inbox from <code>agent@hireez.com</code>.</li></ol></div></div>
+        <div class="uc-row"><div class="uc-k">Outcome</div><div class="uc-v">Interviewer reads recommendation + competency assessment; can open full insights or install the extension.</div></div>
+      </div>
+    </div>
+
+    <div class="uc">
+      <div class="uc-head"><span class="uc-id">UC-11</span><span class="uc-title">Sync the scorecard into the ATS via the extension</span><span class="exp-tag exp-crm">CRM</span></div>
+      <div class="uc-cols">
+        <div class="uc-row"><div class="uc-k">Trigger</div><div class="uc-v">Recruiter opens the applicant in the ATS with the hireEZ extension docked.</div></div>
+        <div class="uc-row"><div class="uc-k">Flow</div><div class="uc-v"><ol><li>Extension shows the EZ Agent evaluation alongside the ATS scorecard.</li><li>Recruiter either <strong>generates per-question responses</strong> to copy in, or clicks <strong>Update in ATS — one click</strong>.</li><li>The evaluation + scorecard write into the ATS, attributed to hireEZ.</li></ol></div></div>
+        <div class="uc-row"><div class="uc-k">Outcome</div><div class="uc-v">ATS scorecard populated; button confirms <strong>Updated in ATS</strong>; toast confirms the sync.</div></div>
+      </div>
+    </div>
+
+    <div class="uc">
+      <div class="uc-head"><span class="uc-id">UC-12</span><span class="uc-title">View synced feedback inside the ATS record</span><span class="exp-tag exp-crm">CRM</span></div>
+      <div class="uc-cols">
+        <div class="uc-row"><div class="uc-k">Trigger</div><div class="uc-v">After UC-11 completes.</div></div>
+        <div class="uc-row"><div class="uc-k">Flow</div><div class="uc-v">ATS candidate record gains an <strong>Interview feedback</strong> section, badged <strong>Synced from hireEZ</strong>.</div></div>
+        <div class="uc-row"><div class="uc-k">Outcome</div><div class="uc-v">High-alignment banner, per-competency ratings, and the recommendation visible to anyone in the ATS — provenance preserved.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06 STATES -->
+  <div class="section">
+    <div class="sh"><span class="sn">06</span><h2>Meeting-coordination states &amp; edge cases</h2></div>
+    <p class="lead">The meeting-information cell is a small state machine. Engineering owns all six states plus the empty/failure paths below.</p>
+    <div class="stg">
+      <div class="st"><div class="st-top"><span class="st-name">Not invited</span><span class="badge b-dim">not_sent</span></div><div class="st-body">"Meeting invite has not been sent." Primary action: <strong>Invite to interview</strong>.</div></div>
+      <div class="st"><div class="st-top"><span class="st-name">Collecting</span><span class="badge b-blue">collecting</span></div><div class="st-body">"EZ Agent is collecting availability" with a working indicator. View details available; notes count shown.</div></div>
+      <div class="st"><div class="st-top"><span class="st-name">Scheduled</span><span class="badge b-auto">scheduled</span></div><div class="st-body">Meeting name, date/time + timezone, "Scheduled by EZ Agent." Actions: View meeting · Interview kit.</div></div>
+      <div class="st"><div class="st-top"><span class="st-name">Link sent, unbooked</span><span class="badge b-manual">link_sent</span></div><div class="st-body">Candidate hasn't scheduled yet. Action: <strong>Follow up</strong>.</div></div>
+      <div class="st"><div class="st-top"><span class="st-name">Conflict</span><span class="badge b-never">conflict</span></div><div class="st-body">"Conflicting schedules — coordinate manually to avoid delay." Action: <strong>Select time manually</strong>.</div></div>
+      <div class="st"><div class="st-top"><span class="st-name">Completed</span><span class="badge b-auto">completed</span></div><div class="st-body">Alignment tag + flag chip, "EZ Agent conversation completed," date/time. Actions: View details · Submit / View scorecard.</div></div>
+    </div>
+    <div class="callout c-gold">
+      <div class="c-lbl">Edge &amp; empty cases to cover</div>
+      <strong>Restricted candidates</strong> are not selectable / cannot be advanced. <strong>EZ Notetaker off</strong> → no transcript, no scoring; interview stays private. <strong>Scorecard pre-fill gaps</strong> → vague/subjective skills may come back thin; the human fills them. <strong>ATS-match failure</strong> (CRM) → write-back can't resolve the candidate record; surface an error rather than fail silently. <strong>Notes count (0)</strong> empty state shown before any notes exist.
+    </div>
+  </div>
+
+  <!-- 07 SCORING MODEL -->
+  <div class="section">
+    <div class="sh"><span class="sn">07</span><h2>Scoring &amp; scorecard model</h2></div>
+    <p class="lead">The scoring engine is shared across both experiences. It produces an alignment verdict, per-competency assessment, and a pre-filled scorecard — the human owns the final decision.</p>
+    <div class="tw">
+      <table class="t">
+        <thead><tr><th style="width:190px">Element</th><th>Values / behaviour</th><th>Owner</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Alignment verdict</strong></td><td>Overall tag on the interview, e.g. <strong>High alignment</strong> (with recommend-advance).</td><td class="sm">EZ Agent</td></tr>
+          <tr><td><strong>Competency match</strong></td><td>Per skill: <code>Not a match</code> · <code>Partial match</code> · <code>Good match</code> · <code>Best match</code>.</td><td class="sm">EZ Agent (editable)</td></tr>
+          <tr><td><strong>Competency score</strong></td><td>1–5 scale (shown as dots) accompanying each competency in insights/email/ATS.</td><td class="sm">EZ Agent</td></tr>
+          <tr><td><strong>Per-skill comment</strong></td><td>Evidence-based rationale, labelled "Filled by EZ Agent." Fully editable.</td><td class="sm">EZ Agent (editable)</td></tr>
+          <tr><td><strong>Strengths / watch-outs</strong></td><td>Bulleted summary + "outstanding items" (candidate questions not answered, topics not covered).</td><td class="sm">EZ Agent</td></tr>
+          <tr><td><strong>Overall verdict</strong></td><td><code>Definitely no</code> · <code>No</code> · <code>Yes</code> · <code>Strong yes</code>. <strong>Always left blank for the human; required to submit.</strong></td><td class="sm">Human only</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout c-acc">
+      <div class="c-lbl">Human-in-the-loop principle</div>
+      EZ Agent pre-fills matches and comments and recommends a direction, but <strong>never selects the overall pass/fail verdict and never auto-submits</strong>. Submission is gated on a human verdict in both the native (AIO) and ATS (CRM) scorecards.
+    </div>
+  </div>
+
+  <!-- 08 REQUIREMENTS -->
+  <div class="section">
+    <div class="sh"><span class="sn">08</span><h2>Functional requirements &amp; acceptance criteria</h2></div>
+    <p class="lead">Grouped by feature area. Each criterion is independently verifiable.</p>
+
+    <div class="req">
+      <div class="req-h"><span class="req-n">FR-1</span><span class="req-t">Scheduling</span></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>From advance/invite, a recruiter can hand scheduling to EZ Agent in <strong>≤ 3 clicks</strong>.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>The row reflects live state (<code>collecting → scheduled</code>) without a manual refresh.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Conflicts and unbooked links surface a clear human action — never a silent dead end.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Confirmed meetings are attributed to "Scheduled by EZ Agent" and link to the interview kit.</span></li>
+      </ul>
+    </div>
+
+    <div class="req">
+      <div class="req-h"><span class="req-n">FR-2</span><span class="req-t">Interview capture</span></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>EZ Notetaker defaults <strong>on</strong> but can be disabled per interview before scheduling.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>With notes off, no transcript is captured and no scoring is produced.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Transcript is timestamped and replayable per moment.</span></li>
+      </ul>
+    </div>
+
+    <div class="req">
+      <div class="req-h"><span class="req-n">FR-3</span><span class="req-t">Scoring &amp; scorecard</span></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Every competency returns a match level, 1–5 score, and an evidence comment.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>All pre-filled fields are editable; AI provenance is labelled.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Submit is <strong>disabled until a human selects the overall verdict</strong>.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>A submitted scorecard is viewable read-only afterward.</span></li>
+      </ul>
+    </div>
+
+    <div class="req">
+      <div class="req-h"><span class="req-n">FR-4</span><span class="req-t">Insights &amp; recap</span></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Insights workspace answers free-form questions grounded in transcript + scorecard.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Summary email (CRM) is generated automatically and renders the recommendation + competencies.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Insights doc is downloadable.</span></li>
+      </ul>
+    </div>
+
+    <div class="req">
+      <div class="req-h"><span class="req-n">FR-5</span><span class="req-t">ATS write-back (CRM)</span></div>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Extension surfaces the EZ Agent evaluation alongside the ATS scorecard.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Both <strong>copy-per-question</strong> and <strong>one-click update</strong> paths are supported.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#1F8A5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Synced feedback is attributed to hireEZ and labelled <strong>Synced from hireEZ</strong> in the ATS.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="#B7791F" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><span>A failed candidate match surfaces an explicit error state (no silent drop).</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 09 DEPENDENCIES -->
+  <div class="section">
+    <div class="sh"><span class="sn">09</span><h2>Dependencies &amp; integrations</h2></div>
+    <div class="dg">
+      <div class="dc"><div class="dc-h"><span class="dc-name">EZ Agent</span><span class="badge b-native">Core</span></div><div class="dc-body">Scheduling autonomy, live transcription, scoring, and scorecard pre-fill. Every feature in this doc depends on it.</div></div>
+      <div class="dc"><div class="dc-h"><span class="dc-name">Calendar · email · SMS</span><span class="badge b-native">Required</span></div><div class="dc-body">Availability collection and confirmations run over the candidate's and interviewers' calendars plus email/SMS outreach.</div></div>
+      <div class="dc"><div class="dc-h"><span class="dc-name">Video conferencing</span><span class="badge b-native">Required</span></div><div class="dc-body">The agent joins the video call to capture audio when EZ Notetaker is on.</div></div>
+      <div class="dc"><div class="dc-h"><span class="dc-name">External ATS</span><span class="badge b-blue">CRM only</span></div><div class="dc-body">Greenhouse, Oracle Recruiting Cloud, etc. Provides the candidate record, ATS stage column, and scorecard schema to write into.</div></div>
+      <div class="dc"><div class="dc-h"><span class="dc-name">hireEZ Chrome extension</span><span class="badge b-blue">CRM only</span></div><div class="dc-body">The committed write-back surface — injects the evaluation panel into the ATS web UI and pushes the scorecard. ATS-agnostic by design.</div></div>
+      <div class="dc"><div class="dc-h"><span class="dc-name">Email client (Gmail)</span><span class="badge b-dim">Display</span></div><div class="dc-body">Where the interviewer reads the AI summary email; "View full insights" deep-links into the hireEZ insights workspace.</div></div>
+    </div>
+  </div>
+
+  <!-- 10 OUT OF SCOPE -->
+  <div class="section" style="padding-bottom:16px">
+    <div class="sh"><span class="sn">10</span><h2>Out of scope &amp; open questions</h2></div>
+    <div class="tw">
+      <table class="t">
+        <thead><tr><th>Item</th><th>Status</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td><strong>API-based scorecard push to ATS</strong></td><td><span class="badge b-never">Not pursued</span></td><td class="sm">Proposed direction assuming the hireEZ API can pull a pre-filled scorecard into the ATS. We are instead relying on the extension for an ATS-agnostic experience.</td></tr>
+          <tr><td><strong>Auto stage advancement / rejection</strong></td><td><span class="badge b-never">Out</span></td><td class="sm">Pipeline movement stays a human action; the agent recommends only.</td></tr>
+          <tr><td><strong>Auto-submitting the overall verdict</strong></td><td><span class="badge b-never">Out</span></td><td class="sm">Deliberate human-in-the-loop guardrail across both experiences.</td></tr>
+          <tr><td><strong>ATS coverage beyond the extension</strong></td><td><span class="badge b-manual">Open</span></td><td class="sm">Which ATSs the extension supports at launch, and the fallback when an ATS UI isn't covered.</td></tr>
+          <tr><td><strong>Scorecard schema mapping</strong></td><td><span class="badge b-manual">Open</span></td><td class="sm">How EZ Agent competencies map to arbitrary ATS scorecard field labels (label quality affects fill).</td></tr>
+          <tr><td><strong>Notifications &amp; SLAs</strong></td><td><span class="badge b-manual">Open</span></td><td class="sm">Timing/channel for "needs human intervention" alerts and follow-up cadence.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- KEY DECISIONS — charcoal band -->
+  <div class="band">
+    <span class="pill">For Engineering</span>
+    <h2>Key decisions baked into this scope</h2>
+    <div class="sub">The constraints below are settled product decisions — build around them rather than relitigating them mid-sprint.</div>
+    <div class="ig">
+      <div class="ic">
+        <div class="ic-tag">Architecture</div>
+        <div class="ic-title">Extension over API for ATS write-back</div>
+        <div class="ic-body">The Chrome extension is the committed path because it's <strong>ATS-agnostic</strong> — one surface across Greenhouse, Oracle and others. The API-based push exists only as a proposed direction and is <strong>not being built</strong>.</div>
+      </div>
+      <div class="ic">
+        <div class="ic-tag">Guardrail</div>
+        <div class="ic-title">Human always submits the verdict</div>
+        <div class="ic-body">EZ Agent pre-fills and recommends; the <strong>overall pass/fail verdict is human-only</strong> and gates submission in both the native and ATS scorecards. No auto-decisioning.</div>
+      </div>
+      <div class="ic">
+        <div class="ic-tag">Provenance</div>
+        <div class="ic-title">AI work is attributed, not hidden</div>
+        <div class="ic-body">Pre-filled fields read "Filled by EZ Agent," and synced ATS feedback is badged <strong>Synced from hireEZ</strong>. Attribution is a requirement, not a nicety.</div>
+      </div>
+      <div class="ic">
+        <div class="ic-tag">Opt-out</div>
+        <div class="ic-title">Private interviews are first-class</div>
+        <div class="ic-body">Turning <strong>EZ Notetaker off</strong> yields a fully private, unrecorded interview with no scoring. The flow must degrade cleanly to the no-AI path.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="fm">Feature Scope · AI in interviews · AIO &amp; CRM experiences · Confidential</span>
+    <img class="logo-sm" src="../assets/hireez-wordmark.png" alt="hireEZ">
+  </div>
+
+</div>
+</body>
+</html>

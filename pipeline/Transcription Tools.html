@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Transcription Tools — Competitive Landscape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #1E2A3A;
+    --orange: #FF7C37;
+    --gold: #FFC021;
+    --navy: #00154D;
+    --dark-text: #222222;
+    --body-text: #3C3C3C;
+    --muted: #6F777B;
+    --light-gray: #F5F5F5;
+    --line: #EAEAEA;
+    --white: #FFFFFF;
+    --green: #1F8A5B;
+    --red: #C0392B;
+    --amber: #B7791F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--white);
+    color: var(--body-text);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 940px; margin: 0 auto; background: var(--white); }
+
+  /* HEADER */
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 48px 16px; border-bottom: 1px solid var(--line);
+  }
+  .header img.logo { width: 104px; height: auto; }
+  .header .doc-meta {
+    font-size: 11px; color: var(--muted); text-align: right;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  /* PILL */
+  .pill {
+    display: inline-block; white-space: nowrap; background: var(--orange);
+    color: var(--white); font-size: 10px; font-weight: 700; letter-spacing: 3px;
+    padding: 5px 14px; border-radius: 999px; text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero { padding: 36px 48px 26px; }
+  .hero .pill { margin-bottom: 16px; }
+  .hero h1 { font-size: 34px; font-weight: 700; color: var(--dark-text); line-height: 1.15; margin-bottom: 8px; }
+  .hero h1 span { color: var(--orange); }
+  .hero .underline { width: 90px; height: 5px; background: var(--orange); border-radius: 4px; margin: 14px 0 18px; }
+  .hero .subtitle { font-size: 15px; color: var(--body-text); max-width: 760px; }
+  .hero .subtitle strong { color: var(--dark-text); }
+
+  /* SECTION */
+  .section { padding: 26px 48px 6px; }
+  .section .sh { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .section .sn { font-size: 12px; font-weight: 700; color: var(--orange); letter-spacing: 1px; min-width: 26px; }
+  .section h2 { font-size: 20px; font-weight: 700; color: var(--dark-text); }
+  .section .lead { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; max-width: 760px; }
+
+  /* STAT CARDS */
+  .sg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .sc { background: var(--light-gray); border-radius: 14px; padding: 18px 20px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .sc-val { font-size: 30px; font-weight: 700; color: var(--dark-text); line-height: 1; margin-bottom: 8px; }
+  .sc-val .u { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .sc-lbl { font-size: 13px; font-weight: 700; color: var(--dark-text); margin-bottom: 4px; }
+  .sc-sub { font-size: 12px; color: var(--muted); line-height: 1.45; }
+  .sc-val.o { color: var(--orange); } .sc-val.g { color: var(--green); } .sc-val.a { color: var(--amber); }
+  .sc-val.r { color: var(--red); } .sc-val.n { color: var(--navy); }
+
+  /* BADGES */
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; white-space: nowrap; }
+  .b-green { background: #E3FBF0; color: var(--green); }
+  .b-amber { background: #FFF4DC; color: var(--amber); }
+  .b-orange { background: rgba(255,124,55,0.12); color: #C2410C; }
+  .b-red { background: #FBE9E7; color: var(--red); }
+  .b-navy { background: #E7ECF7; color: var(--navy); }
+  .b-gray { background: #ECECEC; color: var(--muted); }
+
+  /* TOOL CARDS */
+  .tg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .tc { background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.03); display: flex; flex-direction: column; }
+  .tc.feat { border-color: var(--orange); box-shadow: 0 2px 12px rgba(255,124,55,0.12); }
+  .tc-head { display: flex; align-items: flex-start; gap: 12px; padding: 16px 18px 14px; background: var(--light-gray); border-bottom: 1px solid var(--line); }
+  .tc.feat .tc-head { background: rgba(255,124,55,0.07); }
+  .tc-mark { width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: var(--white); letter-spacing: -0.5px; }
+  .tc-name { font-size: 16px; font-weight: 700; color: var(--dark-text); }
+  .tc-tag { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .tc-head .badge { margin-left: auto; flex-shrink: 0; }
+  .tc-body { padding: 6px 18px 14px; flex: 1; }
+  .dr { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+  .dr:last-child { border-bottom: none; }
+  .dr-l { color: var(--muted); flex-shrink: 0; }
+  .dr-v { color: var(--body-text); text-align: right; font-weight: 500; }
+  .dr-v.good { color: var(--green); } .dr-v.bad { color: var(--red); } .dr-v.warn { color: var(--amber); } .dr-v.info { color: var(--navy); }
+  .tc-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 18px 14px; border-top: 1px solid var(--line); margin-top: auto; }
+  .tt { font-size: 10.5px; padding: 3px 9px; border-radius: 999px; background: var(--light-gray); color: var(--muted); border: 1px solid var(--line); }
+  .legal { margin: 0 18px 14px; padding: 10px 13px; background: rgba(192,57,43,0.06); border-left: 3px solid var(--red); border-radius: 8px; font-size: 11.5px; color: var(--body-text); line-height: 1.55; }
+  .legal strong { color: var(--red); }
+
+  /* COMPARISON TABLE */
+  .tw { background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow: auto; box-shadow: 0 2px 8px rgba(0,0,0,0.03); max-height: 78vh; }
+  table.t { width: 100%; border-collapse: collapse; min-width: 1180px; }
+  table.t td .cell-stack { text-align: left; }
+  table.t thead th { position: sticky; top: 0; z-index: 10; text-align: center; padding: 12px 12px; background: var(--light-gray); color: var(--dark-text); font-size: 12px; font-weight: 700; border-bottom: 2px solid #DDD; }
+  table.t thead th:first-child { text-align: left; left: 0; z-index: 20; min-width: 158px; }
+  table.t thead th .th-mark { display: inline-flex; width: 22px; height: 22px; border-radius: 6px; color: var(--white); align-items: center; justify-content: center; font-size: 10px; font-weight: 700; margin-bottom: 4px; }
+  table.t thead th .th-name { display: block; font-size: 11.5px; }
+  table.t td { padding: 11px 12px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--body-text); vertical-align: top; text-align: center; line-height: 1.5; }
+  table.t tr:last-child td { border-bottom: none; }
+  table.t td.rl { text-align: left; font-weight: 700; color: var(--dark-text); background: var(--white); position: sticky; left: 0; z-index: 5; border-right: 1px solid var(--line); min-width: 158px; }
+  table.t td.rl .sub { display: block; font-size: 11px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+  table.t tbody tr:nth-child(even) td { background: #FAFAFB; }
+  table.t tbody tr:nth-child(even) td.rl { background: #FAFAFB; }
+  .cv { font-size: 12px; color: var(--body-text); }
+  .cv.good { color: var(--green); font-weight: 700; }
+  .cv.bad { color: var(--red); font-weight: 700; }
+  .cv.warn { color: var(--amber); font-weight: 700; }
+  .cv.info { color: var(--navy); font-weight: 700; }
+  .cv.muted { color: var(--muted); }
+  .cv .s { display: block; font-size: 10.5px; font-weight: 400; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+  .cv .lk { display: inline-block; margin: 7px 7px 0 0; font-size: 10px; font-weight: 500; color: var(--orange); text-decoration: none; border-bottom: 1px solid rgba(255,124,55,0.35); line-height: 1.3; white-space: nowrap; }
+  .cv .lk:hover { border-bottom-color: var(--orange); }
+  .cv code { font-size: 10px; background: rgba(0,21,77,0.07); padding: 1px 4px; border-radius: 3px; color: var(--navy); }
+
+  /* CHARCOAL BAND (insights) */
+  .band { background: var(--charcoal); color: var(--white); padding: 38px 48px 42px; margin-top: 30px; }
+  .band .pill { margin-bottom: 14px; }
+  .band h2 { color: var(--white); font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .band .sub { color: var(--white); opacity: .8; font-size: 13px; margin-bottom: 20px; max-width: 740px; }
+  .ig { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .ic { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 18px 20px; }
+  .ic-tag { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .ic-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .ic-body { font-size: 12.5px; color: #C7CEDA; line-height: 1.6; }
+  .ic-body strong { color: var(--white); }
+
+  /* FOOTER */
+  .footer { padding: 26px 48px 32px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); }
+  .footer img.logo-sm { width: 64px; height: auto; opacity: .9; }
+  .footer .fm { font-size: 11px; color: var(--muted); letter-spacing: .5px; }
+
+  @media (max-width: 760px) {
+    .sg, .tg, .ig { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <img class="logo" src="../assets/hireez-wordmark.png" alt="hireEZ">
+    <div class="doc-meta">Competitive Landscape · Refreshed Jun 2026</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="pill">Competitive Landscape</span>
+    <h1>AI meeting transcription tools <span>—</span> how seven<br>platforms capture the interview.</h1>
+    <div class="underline"></div>
+    <p class="subtitle">A complete evaluation of seven transcription platforms across <strong>capture architecture</strong>, candidate experience, consent, developer APIs, ATS depth, and the litigation landscape — scoped to live recruiting interviews on Zoom, Teams, and Meet.</p>
+  </div>
+
+  <!-- AT A GLANCE -->
+  <div class="section">
+    <div class="sh"><span class="sn">00</span><h2>At a glance</h2></div>
+    <div class="sg">
+      <div class="sc">
+        <div class="sc-val o">7</div>
+        <div class="sc-lbl">Tools evaluated</div>
+        <div class="sc-sub">Verbit, Fathom, Otter, Metaview, Fireflies, Bluedot, Recall.ai.</div>
+      </div>
+      <div class="sc">
+        <div class="sc-val g">3</div>
+        <div class="sc-lbl">Always bot-free</div>
+        <div class="sc-sub">Verbit (CC API), Bluedot, Recall.ai Desktop SDK. Others bot-free only with asterisks.</div>
+      </div>
+      <div class="sc">
+        <div class="sc-val a">2</div>
+        <div class="sc-lbl">Live transcript access</div>
+        <div class="sc-sub">Only Verbit (Zoom CC) and Recall.ai (webhook) expose transcript during the call.</div>
+      </div>
+      <div class="sc">
+        <div class="sc-val r">4</div>
+        <div class="sc-lbl">Active lawsuits</div>
+        <div class="sc-sub">Across 2 vendors — Otter.ai (CIPA + ECPA) and Fireflies (2× BIPA).</div>
+      </div>
+      <div class="sc">
+        <div class="sc-val n">1</div>
+        <div class="sc-lbl">Real-time webhook stream</div>
+        <div class="sc-sub">Recall.ai alone streams <code style="font-size:11px">transcript.data</code> at ~200ms latency.</div>
+      </div>
+      <div class="sc">
+        <div class="sc-val o">100<span class="u">+</span></div>
+        <div class="sc-lbl">Native ATS (Metaview)</div>
+        <div class="sc-sub">Metaview leads ATS depth; Fireflies second. Most rivals have none.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOL PROFILES -->
+  <div class="section">
+    <div class="sh"><span class="sn">01</span><h2>Tool profiles</h2></div>
+    <p class="lead">Seven platforms, three capture paradigms — cloud bot, OS-level system audio, and browser tabCapture. Verbit stands alone routing caption text through Zoom's native CC layer.</p>
+    <div class="tg">
+
+      <!-- VERBIT -->
+      <div class="tc">
+        <div class="tc-head">
+          <div class="tc-mark" style="background:#5B6CC9">Vb</div>
+          <div><div class="tc-name">Verbit</div><div class="tc-tag">Human-AI hybrid captioning</div></div>
+          <span class="badge b-navy">Enterprise</span>
+        </div>
+        <div class="tc-body">
+          <div class="dr"><span class="dr-l">Capture method</span><span class="dr-v info">Zoom CC API</span></div>
+          <div class="dr"><span class="dr-l">Transcript location</span><span class="dr-v">Zoom native CC layer</span></div>
+          <div class="dr"><span class="dr-l">Live during call</span><span class="dr-v good">Real-time</span></div>
+          <div class="dr"><span class="dr-l">Captions in Zoom</span><span class="dr-v good">Native CC UI</span></div>
+          <div class="dr"><span class="dr-l">Candidate sees</span><span class="dr-v warn">Captions visible to all</span></div>
+          <div class="dr"><span class="dr-l">Bot-free</span><span class="dr-v good">Always — no bot</span></div>
+          <div class="dr"><span class="dr-l">Accuracy</span><span class="dr-v">99%+ (human QA)</span></div>
+          <div class="dr"><span class="dr-l">Compliance</span><span class="dr-v">SOC 2, HIPAA, ADA</span></div>
+        </div>
+        <div class="tc-tags"><span class="tt">Zoom CC API</span><span class="tt">Human QA</span><span class="tt">No bot</span><span class="tt">HIPAA</span></div>
+      </div>
+
+      <!-- FATHOM -->
+      <div class="tc">
+        <div class="tc-head">
+          <div class="tc-mark" style="background:#1F8A5B">Fa</div>
+          <div><div class="tc-name">Fathom</div><div class="tc-tag">Free unlimited AI notetaker</div></div>
+          <span class="badge b-green">Free tier</span>
+        </div>
+        <div class="tc-body">
+          <div class="dr"><span class="dr-l">Capture method</span><span class="dr-v">Bot / OS audio (Mac β)</span></div>
+          <div class="dr"><span class="dr-l">Transcript location</span><span class="dr-v">Fathom side panel</span></div>
+          <div class="dr"><span class="dr-l">Live during call</span><span class="dr-v good">In Fathom panel</span></div>
+          <div class="dr"><span class="dr-l">Captions in Zoom</span><span class="dr-v bad">No</span></div>
+          <div class="dr"><span class="dr-l">Bot-free</span><span class="dr-v warn">Mac only, beta (Apr 2026)</span></div>
+          <div class="dr"><span class="dr-l">ATS integrations</span><span class="dr-v bad">None native</span></div>
+          <div class="dr"><span class="dr-l">API / SDK</span><span class="dr-v bad">None</span></div>
+          <div class="dr"><span class="dr-l">Pricing</span><span class="dr-v">Free; Team $19; Biz $29</span></div>
+        </div>
+        <div class="tc-tags"><span class="tt">Bot mode</span><span class="tt">Mac bot-free (beta)</span><span class="tt">Free unlimited</span><span class="tt">SOC 2</span></div>
+      </div>
+
+      <!-- OTTER -->
+      <div class="tc">
+        <div class="tc-head">
+          <div class="tc-mark" style="background:#B7791F">Ot</div>
+          <div><div class="tc-name">Otter.ai</div><div class="tc-tag">OtterPilot + recruiting agent</div></div>
+          <span class="badge b-red">⚠ Litigation</span>
+        </div>
+        <div class="tc-body">
+          <div class="dr"><span class="dr-l">Capture method</span><span class="dr-v">Bot / Desktop / Chrome ext.</span></div>
+          <div class="dr"><span class="dr-l">Transcript location</span><span class="dr-v">Otter app (live rolling)</span></div>
+          <div class="dr"><span class="dr-l">Live during call</span><span class="dr-v good">In Otter app</span></div>
+          <div class="dr"><span class="dr-l">Bot-free</span><span class="dr-v good">Desktop (Mac + Win)</span></div>
+          <div class="dr"><span class="dr-l">ATS integrations</span><span class="dr-v warn">Greenhouse via Zapier</span></div>
+          <div class="dr"><span class="dr-l">API / SDK</span><span class="dr-v warn">REST + MCP (post-meeting)</span></div>
+          <div class="dr"><span class="dr-l">Pricing</span><span class="dr-v">Free; Pro $16.99; Biz $30</span></div>
+          <div class="dr"><span class="dr-l">Compliance</span><span class="dr-v">SOC 2, HIPAA (Ent.)</span></div>
+        </div>
+        <div class="tc-tags"><span class="tt">OtterPilot bot</span><span class="tt">Bot-free desktop</span><span class="tt">MCP server</span><span class="tt">HIPAA</span></div>
+        <div class="legal"><strong>Active litigation:</strong> In re Otter.AI Privacy Litigation (Aug 2025) — CIPA + ECPA class action. Recording non-users without consent alleged.</div>
+      </div>
+
+      <!-- METAVIEW -->
+      <div class="tc">
+        <div class="tc-head">
+          <div class="tc-mark" style="background:#FF7C37">Mv</div>
+          <div><div class="tc-name">Metaview</div><div class="tc-tag">Purpose-built for recruiting</div></div>
+          <span class="badge b-orange">Recruiting-first</span>
+        </div>
+        <div class="tc-body">
+          <div class="dr"><span class="dr-l">Capture method</span><span class="dr-v">Cloud bot (only option)</span></div>
+          <div class="dr"><span class="dr-l">Transcript location</span><span class="dr-v">Metaview app (post-call)</span></div>
+          <div class="dr"><span class="dr-l">Live during call</span><span class="dr-v bad">Post-meeting only</span></div>
+          <div class="dr"><span class="dr-l">Bot-free</span><span class="dr-v bad">Not available (by design)</span></div>
+          <div class="dr"><span class="dr-l">ATS integrations</span><span class="dr-v good">100+ native</span></div>
+          <div class="dr"><span class="dr-l">Scorecards</span><span class="dr-v good">Auto-fill (best-in-class)</span></div>
+          <div class="dr"><span class="dr-l">API / SDK</span><span class="dr-v bad">MCP read-only only</span></div>
+          <div class="dr"><span class="dr-l">Pricing</span><span class="dr-v">Free (25/mo); Pro $50</span></div>
+        </div>
+        <div class="tc-tags"><span class="tt">Always-visible bot</span><span class="tt">100+ ATS</span><span class="tt">Scorecard autofill</span><span class="tt">No API</span></div>
+      </div>
+
+      <!-- FIREFLIES -->
+      <div class="tc">
+        <div class="tc-head">
+          <div class="tc-mark" style="background:#E8743B">Ff</div>
+          <div><div class="tc-name">Fireflies.ai</div><div class="tc-tag">GraphQL API + native ATS sync</div></div>
+          <span class="badge b-red">⚠ Litigation</span>
+        </div>
+        <div class="tc-body">
+          <div class="dr"><span class="dr-l">Capture method</span><span class="dr-v">Bot / Meet SDK / ext. / app</span></div>
+          <div class="dr"><span class="dr-l">Transcript location</span><span class="dr-v">Fireflies app / shared link</span></div>
+          <div class="dr"><span class="dr-l">Live during call</span><span class="dr-v warn">Shared link (Pro+)</span></div>
+          <div class="dr"><span class="dr-l">Bot-free</span><span class="dr-v warn">Meet only (≤3 people)</span></div>
+          <div class="dr"><span class="dr-l">ATS integrations</span><span class="dr-v good">GH, Lever, Ashby, Bamboo</span></div>
+          <div class="dr"><span class="dr-l">API / SDK</span><span class="dr-v good">GraphQL API + webhooks</span></div>
+          <div class="dr"><span class="dr-l">Pricing</span><span class="dr-v">Free; Pro $10; Biz $19</span></div>
+          <div class="dr"><span class="dr-l">Compliance</span><span class="dr-v">SOC 2, HIPAA (Ent.)</span></div>
+        </div>
+        <div class="tc-tags"><span class="tt">GraphQL API</span><span class="tt">Native ATS</span><span class="tt">Bot-primary</span><span class="tt">HIPAA</span></div>
+        <div class="legal"><strong>2 active BIPA suits (IL):</strong> Cruz v. Fireflies (Dec 2025) + Fricker v. Fireflies (Mar 2026) — biometric voiceprint collection from non-users.</div>
+      </div>
+
+      <!-- BLUEDOT -->
+      <div class="tc">
+        <div class="tc-head">
+          <div class="tc-mark" style="background:#00154D">Bd</div>
+          <div><div class="tc-name">Bluedot</div><div class="tc-tag">Chrome extension, fully invisible</div></div>
+          <span class="badge b-navy">Bot-free</span>
+        </div>
+        <div class="tc-body">
+          <div class="dr"><span class="dr-l">Capture method</span><span class="dr-v info">Chrome tabCapture / OS audio</span></div>
+          <div class="dr"><span class="dr-l">Transcript location</span><span class="dr-v">Bluedot app (post-call)</span></div>
+          <div class="dr"><span class="dr-l">Live during call</span><span class="dr-v bad">Post-meeting only</span></div>
+          <div class="dr"><span class="dr-l">Candidate sees</span><span class="dr-v good">Nothing — invisible</span></div>
+          <div class="dr"><span class="dr-l">Consent built-in</span><span class="dr-v bad">None — recruiter's job</span></div>
+          <div class="dr"><span class="dr-l">ATS integrations</span><span class="dr-v">Greenhouse + Workday (Biz)</span></div>
+          <div class="dr"><span class="dr-l">API / SDK</span><span class="dr-v">Webhooks (Svix) + MCP</span></div>
+          <div class="dr"><span class="dr-l">Pricing</span><span class="dr-v">Free (5); Basic $14; Biz $32</span></div>
+        </div>
+        <div class="tc-tags"><span class="tt">tabCapture API</span><span class="tt">Invisible</span><span class="tt">100+ languages</span><span class="tt">Svix webhooks</span></div>
+      </div>
+
+      <!-- RECALL.AI -->
+      <div class="tc feat" style="grid-column: 1 / -1;">
+        <div class="tc-head">
+          <div class="tc-mark" style="background:#FF7C37">Re</div>
+          <div><div class="tc-name">Recall.ai</div><div class="tc-tag">Infrastructure API — real-time webhooks</div></div>
+          <span class="badge b-orange">API only</span>
+        </div>
+        <div class="tc-body" style="display:grid; grid-template-columns: 1fr 1fr; column-gap: 24px;">
+          <div class="dr"><span class="dr-l">Capture method</span><span class="dr-v info">Bot API / Desktop SDK</span></div>
+          <div class="dr"><span class="dr-l">Transcript location</span><span class="dr-v info">Developer's own app</span></div>
+          <div class="dr"><span class="dr-l">Live during call</span><span class="dr-v good">Continuous webhook</span></div>
+          <div class="dr"><span class="dr-l">Real-time latency</span><span class="dr-v good">~200ms (low-latency)</span></div>
+          <div class="dr"><span class="dr-l">Bot-free</span><span class="dr-v good">Desktop Recording SDK</span></div>
+          <div class="dr"><span class="dr-l">Diarization</span><span class="dr-v good">Per-participant streams</span></div>
+          <div class="dr"><span class="dr-l">Platform coverage</span><span class="dr-v">Zoom, Teams, Meet, Webex +5</span></div>
+          <div class="dr"><span class="dr-l">Pricing</span><span class="dr-v">$0.50/hr + $0.15/hr STT</span></div>
+          <div class="dr"><span class="dr-l">Notable customers</span><span class="dr-v">BrightHire, GH, Ashby, Metaview</span></div>
+          <div class="dr"><span class="dr-l">Compliance</span><span class="dr-v">SOC 2, ISO 27001, HIPAA</span></div>
+        </div>
+        <div class="tc-tags"><span class="tt" style="border-color:rgba(255,124,55,0.4);color:#C2410C">Real-time webhooks</span><span class="tt">Per-participant audio</span><span class="tt">Bot dispatch API</span><span class="tt">ISO 27001</span><span class="tt">Series B $38M</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="section">
+    <div class="sh"><span class="sn">02</span><h2>Feature comparison</h2></div>
+    <p class="lead">Twelve dimensions across all seven platforms. The decisive splits: who the candidate can see, who exposes a live transcript, and who carries legal exposure.</p>
+    <div class="tw">
+      <table class="t">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th><span class="th-mark" style="background:#5B6CC9">Vb</span><span class="th-name">Verbit</span></th>
+            <th><span class="th-mark" style="background:#1F8A5B">Fa</span><span class="th-name">Fathom</span></th>
+            <th><span class="th-mark" style="background:#B7791F">Ot</span><span class="th-name">Otter</span></th>
+            <th><span class="th-mark" style="background:#FF7C37">Mv</span><span class="th-name">Metaview</span></th>
+            <th><span class="th-mark" style="background:#E8743B">Ff</span><span class="th-name">Fireflies</span></th>
+            <th><span class="th-mark" style="background:#00154D">Bd</span><span class="th-name">Bluedot</span></th>
+            <th><span class="th-mark" style="background:#FF7C37">Re</span><span class="th-name">Recall.ai</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="rl">Audio capture<span class="sub">How audio is intercepted</span></td>
+            <td><div class="cell-stack"><span class="cv info">Zoom External CC API<span class="s">POST captions directly to Zoom's native CC layer — no audio pipeline required</span></span><a class="lk" href="https://verbit.ai/integrations/zoom/" target="_blank">↗ Verbit + Zoom</a></div></td>
+            <td><div class="cell-stack"><span class="cv">Cloud bot VM (primary)<span class="s">Bot joins as a participant; separately, Mac-only desktop OS audio capture in beta (Apr 2026)</span></span><a class="lk" href="https://help.fathom.video" target="_blank">↗ Fathom Help</a></div></td>
+            <td><div class="cell-stack"><span class="cv">Cloud bot VM (OtterPilot)<span class="s">Primary path; also cross-platform desktop app (Mac + Win) and Chrome extension for bot-free capture</span></span><a class="lk" href="https://otter.ai/otterPilot" target="_blank">↗ OtterPilot</a><a class="lk" href="https://otter.ai/download" target="_blank">↗ Desktop app</a></div></td>
+            <td><div class="cell-stack"><span class="cv">Cloud bot VM — only option<span class="s">Bot joins as a named participant. No bot-free mode exists, and this is intentional policy</span></span><a class="lk" href="https://www.metaview.ai/product" target="_blank">↗ How Metaview works</a></div></td>
+            <td><div class="cell-stack"><span class="cv">Cloud bot VM (primary)<span class="s">Also Google Meet SDK (no bot, ≤3 participants), Chrome ext. (Meet only), and Mac/Win desktop app</span></span><a class="lk" href="https://guide.fireflies.ai/articles/9554534786" target="_blank">↗ Recording methods FAQ</a></div></td>
+            <td><div class="cell-stack"><span class="cv good">Chrome tabCapture API<span class="s">Extension intercepts decoded WebRTC audio inside Chrome — no OS driver. Also Mac + Win desktop app</span></span><a class="lk" href="https://www.bluedothq.com/features" target="_blank">↗ Features</a><a class="lk" href="https://www.bluedothq.com/security" target="_blank">↗ Security</a></div></td>
+            <td><div class="cell-stack"><span class="cv info">Meeting Bot API (cloud VM)<span class="s">Bot name fully customizable; also Desktop Recording SDK for OS-level bot-free capture</span></span><a class="lk" href="https://www.recall.ai/product/meeting-bot-api" target="_blank">↗ Bot API</a><a class="lk" href="https://www.recall.ai/product/desktop-recording-sdk" target="_blank">↗ Desktop SDK</a></div></td>
+          </tr>
+          <tr>
+            <td class="rl">Where transcript appears<span class="sub">During the meeting</span></td>
+            <td><div class="cell-stack"><span class="cv good">Zoom native CC UI<span class="s">Captions render in Zoom's built-in closed-captioning panel — visible to all participants simultaneously</span></span><a class="lk" href="https://verbit.ai/integrations/zoom/" target="_blank">↗ Verbit + Zoom</a></div></td>
+            <td><div class="cell-stack"><span class="cv">Fathom side panel<span class="s">Rolling live transcript in a separate Fathom window on the interviewer's screen — not in the Zoom UI, not visible to candidates</span></span><a class="lk" href="https://fathom.video" target="_blank">↗ Fathom app</a></div></td>
+            <td><div class="cell-stack"><span class="cv">Otter.ai app<span class="s">Live rolling transcript in the Otter web or mobile app, in a separate window alongside the meeting — interviewer only</span></span><a class="lk" href="https://otter.ai/otterPilot" target="_blank">↗ OtterPilot</a></div></td>
+            <td><div class="cell-stack"><span class="cv bad">Not visible during call<span class="s">Metaview app receives the transcript ~5 minutes after the meeting ends. No live view for the interviewer</span></span><a class="lk" href="https://www.metaview.ai/product" target="_blank">↗ Metaview Product</a></div></td>
+            <td><div class="cell-stack"><span class="cv warn">Shared link (Pro+ only)<span class="s">A live transcript URL is generated per-meeting on Pro+; opened in a browser tab — not in the call UI, not visible to candidates</span></span><a class="lk" href="https://fireflies.ai/pricing" target="_blank">↗ Pricing</a><a class="lk" href="https://fireflies.ai/features/live-notes" target="_blank">↗ Live Notes</a></div></td>
+            <td><div class="cell-stack"><span class="cv bad">Not visible during call<span class="s">Transcript is processed and delivered in the Bluedot app after the meeting ends — no live view during the interview</span></span><a class="lk" href="https://www.bluedothq.com/features" target="_blank">↗ Bluedot Features</a></div></td>
+            <td><div class="cell-stack"><span class="cv info">Developer's own UI<span class="s">Fires continuous <code>transcript.data</code> webhook events to the developer's backend in real time — developer chooses where to display it</span></span><a class="lk" href="https://docs.recall.ai/docs/transcription" target="_blank">↗ Transcription Docs</a></div></td>
+          </tr>
+          <tr>
+            <td class="rl">Candidate sees anything<span class="sub">Visible indication of recording</span></td>
+            <td><div class="cell-stack"><span class="cv warn">⚠ Yes — captions to all<span class="s">Zoom's CC layer is shared; all participants see captions in real time. No interviewer-only mode</span></span><a class="lk" href="https://verbit.ai/integrations/zoom/" target="_blank">↗ Verbit + Zoom</a></div></td>
+            <td><div class="cell-stack"><span class="cv warn">⚠ Bot in participant list<span class="s">In bot mode, "Fathom Notetaker" appears in the list. In Mac desktop mode (beta), no bot — candidate sees nothing</span></span><a class="lk" href="https://help.fathom.video" target="_blank">↗ Fathom Help</a></div></td>
+            <td><div class="cell-stack"><span class="cv warn">⚠ OtterPilot bot visible<span class="s">Joins as a named participant and triggers Zoom's "Recording in progress" notice. Desktop / extension mode — no bot</span></span><a class="lk" href="https://otter.ai/otterPilot" target="_blank">↗ OtterPilot</a></div></td>
+            <td><div class="cell-stack"><span class="cv bad">Yes — mandatory by design<span class="s">Metaview's privacy page: hiding the Notetaker isn't a configuration option they provide — intentional, for transparency</span></span><a class="lk" href="https://www.metaview.ai/privacy" target="_blank">↗ Metaview Privacy</a></div></td>
+            <td><div class="cell-stack"><span class="cv warn">⚠ Bot always visible<span class="s">Docs: "Fireflies is always visible in the participant list to ensure compliance." Meet SDK shows a platform recording banner</span></span><a class="lk" href="https://guide.fireflies.ai/articles/9554534786" target="_blank">↗ Visibility FAQ</a></div></td>
+            <td><div class="cell-stack"><span class="cv good">✓ Completely invisible<span class="s">No bot joins. Chrome extension captures audio inside the browser — no participant entry, no Zoom notice, no system notification</span></span><a class="lk" href="https://www.bluedothq.com/features" target="_blank">↗ Bluedot Features</a></div></td>
+            <td><div class="cell-stack"><span class="cv warn">⚠ Depends on method<span class="s">Meeting Bot API: bot appears in participant list (name customizable). Desktop SDK: no bot, no participant — candidate sees nothing</span></span><a class="lk" href="https://www.recall.ai/product/meeting-bot-api" target="_blank">↗ Bot API</a><a class="lk" href="https://www.recall.ai/product/desktop-recording-sdk" target="_blank">↗ Desktop SDK</a></div></td>
+          </tr>
+          <tr>
+            <td class="rl">Live transcript<span class="sub">Accessible while call is live</span></td>
+            <td><div class="cell-stack"><span class="cv good">✓ Real-time, all plans<span class="s">Captions post to Zoom's CC layer continuously at human-QA accuracy — from the moment captioning starts</span></span><a class="lk" href="https://verbit.ai/integrations/zoom/" target="_blank">↗ Verbit + Zoom</a></div></td>
+            <td><div class="cell-stack"><span class="cv good">✓ In Fathom panel<span class="s">Rolling live transcript in Fathom's own sidebar. Not embeddable outside the Fathom app window</span></span><a class="lk" href="https://fathom.video" target="_blank">↗ Fathom app</a></div></td>
+            <td><div class="cell-stack"><span class="cv good">✓ In Otter app<span class="s">OtterPilot streams a rolling transcript to the Otter app in real time, in a parallel tab or mobile app</span></span><a class="lk" href="https://otter.ai/otterPilot" target="_blank">↗ OtterPilot</a></div></td>
+            <td><div class="cell-stack"><span class="cv bad">✗ Post-meeting only<span class="s">No live transcript view. Notes available ~5 minutes after the call ends in the web app</span></span><a class="lk" href="https://www.metaview.ai/product" target="_blank">↗ Metaview Product</a></div></td>
+            <td><div class="cell-stack"><span class="cv warn">⚠ Shared link, Pro+ only<span class="s">Per-meeting URL delivers a live-updating page. Free and Business plans get post-meeting transcripts only</span></span><a class="lk" href="https://fireflies.ai/features/live-notes" target="_blank">↗ Live Notes</a></div></td>
+            <td><div class="cell-stack"><span class="cv bad">✗ Post-meeting only<span class="s">No live transcript during the meeting. Transcript, summary, and action items delivered in the Bluedot app afterward</span></span><a class="lk" href="https://www.bluedothq.com/features" target="_blank">↗ Bluedot Features</a></div></td>
+            <td><div class="cell-stack"><span class="cv good">✓ Continuous webhook<span class="s"><code>transcript.data</code> events throughout the call at ~200ms; <code>transcript.partial_data</code> streams words mid-utterance</span></span><a class="lk" href="https://docs.recall.ai/docs/transcription" target="_blank">↗ Transcription Docs</a></div></td>
+          </tr>
+          <tr>
+            <td class="rl">Captions in Zoom<span class="sub">Via Zoom's native CC layer</span></td>
+            <td><div class="cell-stack"><span class="cv good">✓ Native Zoom CC<span class="s">The only vendor using Zoom's External CC API — captions appear in Zoom's built-in CC UI for every participant, no bot</span></span><a class="lk" href="https://verbit.ai/integrations/zoom/" target="_blank">↗ Verbit + Zoom</a><a class="lk" href="https://developers.zoom.us/docs/api/rest/reference/zoom-api/methods/" target="_blank">↗ Zoom CC API</a></div></td>
+            <td><div class="cell-stack"><span class="cv bad">✗<span class="s">Transcript stays in Fathom's own panel — does not post to Zoom's CC layer</span></span></div></td>
+            <td><div class="cell-stack"><span class="cv bad">✗<span class="s">Transcript stays in the Otter app — does not post to Zoom's CC layer</span></span></div></td>
+            <td><div class="cell-stack"><span class="cv bad">✗<span class="s">No live transcript at all during the call</span></span></div></td>
+            <td><div class="cell-stack"><span class="cv bad">✗<span class="s">Live transcript goes to a shared URL, not Zoom's CC layer</span></span></div></td>
+            <td><div class="cell-stack"><span class="cv bad">✗<span class="s">No live transcript during the meeting</span></span></div></td>
+            <td><div class="cell-stack"><span class="cv warn">— Developer can build this<span class="s">Provides the real-time stream; a developer could forward it to Zoom's CC API token URL to replicate Verbit</span></span><a class="lk" href="https://docs.recall.ai/docs/transcription" target="_blank">↗ Transcription Docs</a></div></td>
+          </tr>
+          <tr>
+            <td class="rl">Consent flow<span class="sub">How candidates are notified</span></td>
+            <td><div class="cell-stack"><span class="cv warn">Enterprise-managed<span class="s">No per-meeting consent mechanism. Compliance governed by enterprise contract. Visible captions serve as implicit notice</span></span><a class="lk" href="https://verbit.ai/legal/" target="_blank">↗ Verbit Legal</a></div></td>
+            <td><div class="cell-stack"><span class="cv warn">Zoom popup + bot presence<span class="s">Bot join fires Zoom's "Recording in progress" notice. Desktop mode generates no automatic notice</span></span><a class="lk" href="https://help.fathom.video" target="_blank">↗ Fathom Help</a></div></td>
+            <td><div class="cell-stack"><span class="cv warn">Optional pre-meeting email<span class="s">Can email all participants before the call; OtterPilot also triggers Zoom's recording notice. Desktop mode: none</span></span><a class="lk" href="https://otter.ai/privacy" target="_blank">↗ Otter Privacy</a></div></td>
+            <td><div class="cell-stack"><span class="cv good">Pre-meeting opt-in / opt-out<span class="s">Consent email before every interview; opt-out means the bot doesn't join. Optional in-meeting popup. &lt;5% opt-out claimed</span></span><a class="lk" href="https://www.metaview.ai/privacy" target="_blank">↗ Metaview Privacy</a></div></td>
+            <td><div class="cell-stack"><span class="cv warn">Email + chat commands<span class="s">Optional email 1 hr before with a decline link; <code>/ff pause</code> and <code>/ff leave</code> in chat. Legal responsibility on account holder</span></span><a class="lk" href="https://fireflies.ai/legal/privacy-policy" target="_blank">↗ Fireflies Privacy</a></div></td>
+            <td><div class="cell-stack"><span class="cv bad">None automatic<span class="s">No automatic notice. Docs recommend verbal consent or a manual chat message. Full burden on recruiter — highest exposure in all-party states</span></span><a class="lk" href="https://www.bluedothq.com/security" target="_blank">↗ Security</a><a class="lk" href="https://help.bluedothq.com" target="_blank">↗ Help Center</a></div></td>
+            <td><div class="cell-stack"><span class="cv muted">Developer implements<span class="s">No built-in mechanism. Bot's visible presence is implicit notice; Desktop SDK has none — developer designs the flow</span></span><a class="lk" href="https://www.recall.ai/legal/privacy-policy" target="_blank">↗ Recall Privacy</a><a class="lk" href="https://docs.recall.ai/" target="_blank">↗ Dev Docs</a></div></td>
+          </tr>
+          <tr>
+            <td class="rl">Bot-free option<span class="sub">Capture without joining as a participant</span></td>
+            <td><div class="cell-stack"><span class="cv good">✓ Always — no bot ever<span class="s">Uses Zoom's External CC API exclusively. Caption text POSTed via an API token URL — no virtual participant, no VM, no join</span></span><a class="lk" href="https://verbit.ai/integrations/zoom/" target="_blank">↗ Verbit + Zoom</a></div></td>
+            <td><div class="cell-stack"><span class="cv warn">⚠ Mac desktop only, beta<span class="s">Mac desktop app with OS-level capture launched Apr 2026 as a beta. Windows unsupported. Primary path remains the cloud bot</span></span><a class="lk" href="https://help.fathom.video" target="_blank">↗ Fathom Help</a></div></td>
+            <td><div class="cell-stack"><span class="cv good">✓ Desktop app (Mac + Win)<span class="s">Cross-platform desktop app captures OS-level audio without a bot; also a Chrome extension. More mature than Fathom</span></span><a class="lk" href="https://otter.ai/download" target="_blank">↗ Otter Desktop App</a></div></td>
+            <td><div class="cell-stack"><span class="cv bad">✗ Not available — intentional<span class="s">Explicitly no bot-free option. Privacy policy cites transparency — hiding the notetaker is against their philosophy</span></span><a class="lk" href="https://www.metaview.ai/privacy" target="_blank">↗ Metaview Privacy</a></div></td>
+            <td><div class="cell-stack"><span class="cv warn">⚠ Limited: Meet SDK (≤3)<span class="s">Google's Meet Media Recording API records without a bot but caps at 3 active participants. Chrome ext (Meet) + desktop app also exist</span></span><a class="lk" href="https://guide.fireflies.ai/articles/9554534786" target="_blank">↗ Recording methods FAQ</a></div></td>
+            <td><div class="cell-stack"><span class="cv good">✓ Always — core architecture<span class="s">Structurally bot-free. Chrome <code>tabCapture</code> intercepts decoded WebRTC audio in-browser. Desktop app uses OS-level audio (Mac + Win)</span></span><a class="lk" href="https://www.bluedothq.com/features" target="_blank">↗ Bluedot Features</a></div></td>
+            <td><div class="cell-stack"><span class="cv good">✓ Desktop Recording SDK<span class="s">Captures OS-level audio with no participant joining. Requires the developer to ship their own desktop app (e.g. Electron) embedding the SDK</span></span><a class="lk" href="https://www.recall.ai/product/desktop-recording-sdk" target="_blank">↗ Desktop Recording SDK</a></div></td>
+          </tr>
+          <tr>
+            <td class="rl">Post-meeting formats<span class="sub">Outputs delivered after call ends</span></td>
+            <td><div class="cell-stack"><span class="cv">Full transcript + export<span class="s">Timestamped transcript with speaker labels. Enterprise export (SRT, VTT, TXT, DOCX). ADA-compliant. 99%+ human-reviewed</span></span><a class="lk" href="https://verbit.ai/" target="_blank">↗ Verbit.ai</a></div></td>
+            <td><div class="cell-stack"><span class="cv">Transcript, summary, clips<span class="s">Transcript with speaker labels, AI summary, action items, shareable highlight clips. No ATS integration</span></span><a class="lk" href="https://fathom.video" target="_blank">↗ Fathom features</a></div></td>
+            <td><div class="cell-stack"><span class="cv">Transcript, summary, actions<span class="s">Transcript, AI summary, action items. ATS: Greenhouse via Zapier only. MCP server (Oct 2025) for post-meeting queries</span></span><a class="lk" href="https://otter.ai/otterPilot" target="_blank">↗ OtterPilot</a><a class="lk" href="https://otter.ai/recruiting-agent" target="_blank">↗ Recruiting Agent</a></div></td>
+            <td><div class="cell-stack"><span class="cv good">Structured notes + 100+ ATS<span class="s">AI-structured notes, competency-mapped summaries, scorecard autofill. Native sync to GH, Lever, Ashby, SmartRecruiters, Workday, Gem, Bullhorn +90</span></span><a class="lk" href="https://www.metaview.ai/integrations" target="_blank">↗ Integrations</a><a class="lk" href="https://www.metaview.ai/pricing" target="_blank">↗ Pricing</a></div></td>
+            <td><div class="cell-stack"><span class="cv">Transcript, summary, ATS sync<span class="s">Transcript with speaker labels + timestamps, AI summary, action items, custom AI Skills. Native ATS: GH, Lever, Ashby, BambooHR (Business)</span></span><a class="lk" href="https://docs.fireflies.ai/getting-started/introduction" target="_blank">↗ API Docs</a><a class="lk" href="https://fireflies.ai/integrations" target="_blank">↗ Integrations</a></div></td>
+            <td><div class="cell-stack"><span class="cv">Transcript, summary, ATS sync<span class="s">Transcript, AI summary, action items in the app. Webhook fires post-meeting with full transcript JSON. ATS: GH + Workday (Business $32)</span></span><a class="lk" href="https://help.bluedothq.com/en/articles/11461975-webhook-integration" target="_blank">↗ Webhook Integration</a><a class="lk" href="https://www.bluedothq.com/pricing" target="_blank">↗ Pricing</a></div></td>
+            <td><div class="cell-stack"><span class="cv info">Full transcript + per-speaker audio<span class="s">Timestamped transcript, 100% diarization via per-participant streams, raw A/V files. No consumer output — developer builds format + ATS sync</span></span><a class="lk" href="https://docs.recall.ai/" target="_blank">↗ Developer Docs</a><a class="lk" href="https://www.recall.ai/solutions/recruiting" target="_blank">↗ Recall for Recruiting</a></div></td>
+          </tr>
+          <tr>
+            <td class="rl">Developer API / SDK<span class="sub">Programmatic access</span></td>
+            <td><span class="cv warn">CC API only</span></td>
+            <td><span class="cv bad">✗ none</span></td>
+            <td><span class="cv warn">REST + MCP<span class="s">post-meeting</span></span></td>
+            <td><span class="cv bad">MCP read-only</span></td>
+            <td><span class="cv good">GraphQL + hooks</span></td>
+            <td><span class="cv warn">Svix + MCP</span></td>
+            <td><span class="cv good">REST + WS + hooks<span class="s">real-time</span></span></td>
+          </tr>
+          <tr>
+            <td class="rl">Pricing entry<span class="sub">Lowest usable tier</span></td>
+            <td><span class="cv muted">Enterprise only</span></td>
+            <td><span class="cv good">Free unlimited</span></td>
+            <td><span class="cv good">Free tier</span></td>
+            <td><span class="cv warn">Free 25/mo<span class="s">Pro $50</span></span></td>
+            <td><span class="cv good">Pro $10/seat</span></td>
+            <td><span class="cv warn">Free 5 lifetime<span class="s">Basic $14</span></span></td>
+            <td><span class="cv info">$0.65/hr PAYG</span></td>
+          </tr>
+          <tr>
+            <td class="rl">Compliance<span class="sub">Certifications</span></td>
+            <td><span class="cv">SOC 2, HIPAA, ADA</span></td>
+            <td><span class="cv">SOC 2 II</span></td>
+            <td><span class="cv">SOC 2, HIPAA</span></td>
+            <td><span class="cv">SOC 2 II, GDPR</span></td>
+            <td><span class="cv">SOC 2 II, HIPAA</span></td>
+            <td><span class="cv">SOC 2, GDPR</span></td>
+            <td><span class="cv good">SOC 2, ISO 27001</span></td>
+          </tr>
+          <tr>
+            <td class="rl">Active litigation<span class="sub">As of June 2026</span></td>
+            <td><span class="cv good">None</span></td>
+            <td><span class="cv good">None</span></td>
+            <td><span class="cv bad">⚠ 4 suits<span class="s">CIPA + ECPA</span></span></td>
+            <td><span class="cv good">None</span></td>
+            <td><span class="cv bad">⚠ 2 BIPA (IL)</span></td>
+            <td><span class="cv good">None</span></td>
+            <td><span class="cv good">None</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- KEY INSIGHTS — charcoal band -->
+  <div class="band">
+    <span class="pill">hireEZ Context</span>
+    <h2>Key insights</h2>
+    <div class="sub">Six takeaways from the landscape — and where each leaves room for hireEZ's server-to-server, evaluation-first architecture.</div>
+    <div class="ig">
+      <div class="ic">
+        <div class="ic-tag">Capture architecture</div>
+        <div class="ic-title">Three paradigms, one outlier</div>
+        <div class="ic-body">The field splits into <strong>cloud bot</strong> (Metaview, Fireflies, OtterPilot, Recall Bot API), <strong>OS-level system audio</strong> (Fathom, Otter, Recall SDK, Bluedot desktop), and <strong>browser tabCapture</strong> (Bluedot, Fireflies Meet ext.). Only Verbit routes caption text through Zoom's native CC API — a fundamentally different approach.</div>
+      </div>
+      <div class="ic">
+        <div class="ic-tag">Bot-free reality check</div>
+        <div class="ic-title">Bot-free, with asterisks</div>
+        <div class="ic-body">Five of seven claim bot-free, but Fathom's is <strong>Mac-only beta</strong>, Fireflies' Meet SDK is <strong>capped at 3 participants</strong>, and Recall's SDK requires shipping a desktop app. Only <strong>Bluedot is structurally bot-free</strong> — intercepting decoded WebRTC audio with no OS driver.</div>
+      </div>
+      <div class="ic">
+        <div class="ic-tag">Real-time is rare</div>
+        <div class="ic-title">Two tools expose live transcript</div>
+        <div class="ic-body">Only <strong>Verbit</strong> (Zoom CC, visible to all) and <strong>Recall.ai</strong> (private webhook stream, ~200ms) deliver transcript during the meeting. Fathom, Otter, and Fireflies show it only in their own panels — not embeddable. It's the most differentiated capability in the market.</div>
+      </div>
+      <div class="ic">
+        <div class="ic-tag">Legal landscape</div>
+        <div class="ic-title">Recording non-users is the fault line</div>
+        <div class="ic-body">Four active class actions across two vendors: <strong>Otter.ai</strong> (CIPA + ECPA) and <strong>Fireflies</strong> (two Illinois BIPA suits). The common thread is recording non-users who never accepted vendor terms — and Bluedot's invisible, consent-free model may face the same exposure.</div>
+      </div>
+      <div class="ic">
+        <div class="ic-tag">ATS integration depth</div>
+        <div class="ic-title">Metaview owns the write-back</div>
+        <div class="ic-body">Metaview leads with <strong>100+ native ATS integrations</strong> and scorecard autofill that reads ATS structure. Fireflies is a distant second (4 native); Otter needs Zapier; Fathom, Verbit, and Recall have none. This is where the recruiting workflow actually lives.</div>
+      </div>
+      <div class="ic">
+        <div class="ic-tag">Infrastructure vs. application</div>
+        <div class="ic-title">Recall.ai is what the rest run on</div>
+        <div class="ic-body">Recall.ai is a different category — <strong>the infrastructure others build on</strong>. Metaview runs on it; BrightHire replaced three engineers of in-house capture with it. At $0.65/hr with no per-seat fee, the choice it forces: buy a finished app, or build on raw infrastructure with full UX control.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="fm">Competitive Landscape · AI Transcription Tools · 7 platforms evaluated · Confidential</span>
+    <img class="logo-sm" src="../assets/hireez-wordmark.png" alt="hireEZ">
+  </div>
+
+</div>
+</body>
+</html>

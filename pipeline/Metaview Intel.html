@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metaview × ATS — Integration Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #1E2A3A;
+    --orange: #FF7C37;
+    --gold: #FFC021;
+    --navy: #00154D;
+    --dark-text: #222222;
+    --body-text: #3C3C3C;
+    --muted: #6F777B;
+    --light-gray: #F5F5F5;
+    --num-muted: #EAEAEA;
+    --line: #EAEAEA;
+    --white: #FFFFFF;
+    --green: #1F8A5B;
+    --red: #C0392B;
+    --amber: #B7791F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: 'DM Sans', Arial, sans-serif;
+    background: var(--white);
+    color: var(--body-text);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 940px; margin: 0 auto; background: var(--white); }
+
+  /* HEADER */
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 28px 48px 16px; border-bottom: 1px solid var(--line);
+  }
+  .header img.logo { width: 104px; height: auto; }
+  .header .doc-meta {
+    font-size: 11px; color: var(--muted); text-align: right;
+    letter-spacing: 1px; text-transform: uppercase;
+  }
+
+  /* PILL */
+  .pill {
+    display: inline-block; white-space: nowrap; background: var(--orange);
+    color: var(--white); font-size: 10px; font-weight: 700; letter-spacing: 3px;
+    padding: 5px 14px; border-radius: 999px; text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero { padding: 36px 48px 26px; }
+  .hero .pill { margin-bottom: 16px; }
+  .hero h1 { font-size: 34px; font-weight: 700; color: var(--dark-text); line-height: 1.15; margin-bottom: 8px; }
+  .hero h1 span { color: var(--orange); }
+  .hero .underline { width: 90px; height: 5px; background: var(--orange); border-radius: 4px; margin: 14px 0 18px; }
+  .hero .subtitle { font-size: 15px; color: var(--body-text); max-width: 760px; }
+  .hero .subtitle strong { color: var(--dark-text); }
+
+  /* SOURCE LINK */
+  .source-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin: 0 48px; padding: 10px 16px;
+    background: var(--light-gray); border: 1px solid var(--line); border-radius: 999px;
+    font-size: 12px; font-weight: 700; letter-spacing: .3px;
+    color: var(--orange); text-decoration: none; transition: background .15s ease;
+  }
+  .source-link:hover { background: #EFEFF1; }
+  .source-link svg { width: 14px; height: 14px; flex: none; }
+
+  /* SECTION */
+  .section { padding: 26px 48px 6px; }
+  .section .sh { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+  .section .sn { font-size: 12px; font-weight: 700; color: var(--orange); letter-spacing: 1px; min-width: 26px; }
+  .section h2 { font-size: 20px; font-weight: 700; color: var(--dark-text); }
+  .section p { font-size: 14px; color: var(--body-text); margin-bottom: 10px; }
+  .section p strong { color: var(--dark-text); }
+  .section .lead { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; max-width: 760px; }
+
+  /* STAT CARDS */
+  .sg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .sc { background: var(--light-gray); border-radius: 14px; padding: 18px 20px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .sc-lbl { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--orange); margin-bottom: 10px; }
+  .sc-val { font-size: 27px; font-weight: 700; color: var(--dark-text); line-height: 1; margin-bottom: 8px; }
+  .sc-val .u { font-size: 14px; font-weight: 500; color: var(--muted); }
+  .sc-sub { font-size: 12px; color: var(--body-text); line-height: 1.45; }
+
+  /* BADGES */
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; }
+  .b-auto { background: #E3FBF0; color: var(--green); }
+  .b-manual { background: #FFF4DC; color: var(--amber); }
+  .b-partial { background: rgba(255,124,55,0.12); color: #C2410C; }
+  .b-never { background: #FBE9E7; color: var(--red); }
+  .b-native { background: #E7ECF7; color: var(--navy); }
+  .b-zapier { background: #ECECEC; color: var(--muted); }
+
+  /* CODE */
+  code { font-family: 'DM Sans', monospace; font-size: 12.5px; background: rgba(30,42,58,0.06); padding: 1px 6px; border-radius: 4px; color: var(--navy); font-weight: 500; }
+
+  /* LAYER CARDS */
+  .layers { display: flex; flex-direction: column; gap: 14px; }
+  .layer { background: var(--white); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+  .layer-head { display: flex; align-items: center; gap: 14px; padding: 16px 22px; background: var(--light-gray); border-bottom: 1px solid var(--line); }
+  .layer-num { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--orange); background: rgba(255,124,55,0.12); padding: 5px 9px; border-radius: 6px; white-space: nowrap; }
+  .layer-name { font-size: 16px; font-weight: 700; color: var(--dark-text); }
+  .layer-sub { font-size: 12px; color: var(--muted); }
+  .layer-head .badge { margin-left: auto; }
+  .layer-cols { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .layer-col { padding: 18px 22px; border-right: 1px solid var(--line); }
+  .layer-col:last-child { border-right: none; }
+  .layer-col-lbl { font-size: 9.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .layer-col-body { font-size: 12.5px; color: var(--body-text); line-height: 1.55; }
+  .layer-col-body strong { color: var(--dark-text); }
+  .layer-foot { display: flex; gap: 8px; align-items: flex-start; padding: 12px 22px; background: rgba(255,124,55,0.06); border-top: 1px solid var(--line); font-size: 11.5px; color: var(--body-text); line-height: 1.5; }
+  .layer-foot strong { color: var(--dark-text); }
+  .layer-foot .mk { color: var(--orange); font-weight: 700; }
+  .mini { margin-bottom: 6px; }
+  .mini .ml { font-weight: 700; font-size: 12px; color: var(--dark-text); }
+  .mini .ml.g { color: var(--green); }
+  .mini .ml.a { color: var(--amber); }
+  .mini .ms { font-size: 11.5px; color: var(--muted); }
+  .nope { font-size: 12px; font-weight: 700; color: var(--red); margin-bottom: 5px; }
+
+  /* DIAGRAM */
+  .pw { background: var(--light-gray); border: 1px solid var(--line); border-radius: 14px; padding: 28px 22px; overflow-x: auto; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .pw svg { min-width: 820px; display: block; margin: 0 auto; }
+
+  /* LIGHT BLOCK */
+  .lb { background: var(--light-gray); border-radius: 14px; padding: 18px 22px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); margin-bottom: 12px; }
+  .lb.acc { border-left: 3px solid var(--orange); }
+  .lb.gold { border-left: 3px solid var(--gold); }
+  .lb.dim { border-left: 3px solid var(--muted); }
+  .lb-title { font-size: 14px; font-weight: 700; color: var(--dark-text); margin-bottom: 8px; }
+  .lb-body { font-size: 13px; color: var(--body-text); line-height: 1.6; }
+  .lb-body strong { color: var(--dark-text); }
+
+  /* CALLOUT */
+  .callout { border-radius: 10px; padding: 16px 18px; margin: 14px 0; font-size: 13px; line-height: 1.6; color: var(--body-text); }
+  .callout strong { color: var(--dark-text); }
+  .c-acc { background: rgba(255,124,55,0.08); border-left: 3px solid var(--orange); }
+  .c-gold { background: rgba(255,192,33,0.12); border-left: 3px solid var(--gold); }
+  .c-dng { background: rgba(192,57,43,0.07); border-left: 3px solid var(--red); }
+  .c-navy { background: rgba(0,21,77,0.05); border-left: 3px solid var(--navy); }
+  .c-lbl { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 6px; }
+  .c-acc .c-lbl { color: #C2410C; } .c-gold .c-lbl { color: var(--amber); } .c-dng .c-lbl { color: var(--red); } .c-navy .c-lbl { color: var(--navy); }
+
+  /* TABLE */
+  .tw { background: var(--white); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+  table.t { width: 100%; border-collapse: collapse; }
+  table.t th { text-align: left; padding: 10px 14px; background: var(--light-gray); color: var(--muted); font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; border-bottom: 1px solid var(--line); }
+  table.t td { padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--body-text); vertical-align: top; }
+  table.t tr:last-child td { border-bottom: none; }
+  table.t td strong { color: var(--dark-text); }
+  table.t td.sm { font-size: 11.5px; color: var(--muted); }
+  .m-get { font-weight: 700; font-size: 11px; color: var(--navy); }
+  .m-post { font-weight: 700; font-size: 11px; color: var(--green); }
+  .m-patch { font-weight: 700; font-size: 11px; color: var(--amber); }
+
+  /* FLOW STEPS */
+  .fs { display: flex; flex-direction: column; }
+  .fsr { display: grid; grid-template-columns: 26px 1fr; gap: 16px; }
+  .fsl { display: flex; flex-direction: column; align-items: center; }
+  .fsc { width: 26px; height: 26px; border-radius: 50%; background: rgba(255,124,55,0.12); color: var(--orange); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+  .fsc.bad { background: #FBE9E7; color: var(--red); }
+  .fsk { width: 2px; flex: 1; background: var(--line); min-height: 18px; }
+  .fsb { padding-bottom: 22px; }
+  .fst { font-size: 14px; font-weight: 700; color: var(--dark-text); margin-bottom: 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .fsp { font-size: 12.5px; color: var(--body-text); line-height: 1.6; }
+  .fsp strong { color: var(--dark-text); }
+  .fg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 10px; }
+  .fi { background: var(--light-gray); border-radius: 10px; padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start; }
+  .fd { width: 6px; height: 6px; border-radius: 50%; background: var(--red); margin-top: 6px; flex-shrink: 0; }
+  .ft { font-size: 12px; color: var(--body-text); }
+
+  /* TWO COL */
+  .tg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 4px; }
+
+  /* USER PATH */
+  .up { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; margin: 4px 0 4px; }
+  .ub { background: var(--light-gray); border-radius: 12px; padding: 16px 18px; }
+  .ub.rec { border: 1px solid var(--orange); background: rgba(255,124,55,0.06); }
+  .ul { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 6px; }
+  .ub.rec .ul { color: #C2410C; }
+  .uv { font-weight: 700; font-size: 13px; color: var(--navy); }
+  .ub p { font-size: 12px; color: var(--muted); margin: 8px 0 0; line-height: 1.5; }
+  .ua { display: flex; align-items: center; color: var(--orange); font-size: 22px; font-weight: 700; }
+
+  /* MODE CARDS */
+  .mg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .mc { background: var(--light-gray); border-radius: 14px; padding: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); position: relative; }
+  .mc-id { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--orange); margin-bottom: 6px; }
+  .mc-title { font-size: 15px; font-weight: 700; color: var(--dark-text); margin-bottom: 10px; }
+  .mc-body { font-size: 12.5px; color: var(--body-text); line-height: 1.55; margin-bottom: 12px; }
+  .mc-body strong { color: var(--dark-text); }
+  .mc-ats { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+  .mc-foot { font-size: 11.5px; color: var(--muted); padding-top: 12px; border-top: 1px solid rgba(0,0,0,0.07); line-height: 1.6; }
+  .mc-foot strong { color: var(--dark-text); }
+
+  /* PARTNERSHIP */
+  .pb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 4px; }
+  .pb-card { background: var(--light-gray); border-radius: 12px; padding: 16px 18px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+  .pb-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--orange); margin-bottom: 8px; }
+  .pb-body { font-size: 12.5px; color: var(--body-text); line-height: 1.55; }
+
+  /* TIMELINE */
+  .tr-row { display: flex; gap: 18px; align-items: flex-start; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .tr-row:last-child { border-bottom: none; }
+  .tr-date { font-size: 11px; font-weight: 700; letter-spacing: .5px; color: var(--orange); min-width: 96px; padding-top: 2px; }
+  .tr-date.dng { color: var(--red); }
+  .tr-body { font-size: 13px; color: var(--body-text); line-height: 1.6; }
+  .tr-body strong { color: var(--dark-text); }
+
+  /* CHARCOAL BAND (strategic) */
+  .band { background: var(--charcoal); color: var(--white); padding: 38px 48px 42px; margin-top: 26px; }
+  .band .pill { margin-bottom: 14px; }
+  .band h2 { color: var(--white); font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .band .sub { color: var(--white); opacity: .8; font-size: 13px; margin-bottom: 20px; max-width: 720px; }
+  .ig { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .ic { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 18px 20px; }
+  .ic-tag { font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--orange); margin-bottom: 8px; }
+  .ic-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .ic-body { font-size: 12.5px; color: #C7CEDA; line-height: 1.6; }
+  .ic-body strong { color: var(--white); }
+  .ic-body code { background: rgba(255,255,255,0.12); color: #FFD9A8; }
+
+  /* FOOTER */
+  .footer { padding: 26px 48px 32px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); }
+  .footer img.logo-sm { width: 64px; height: auto; opacity: .9; }
+  .footer .fm { font-size: 11px; color: var(--muted); letter-spacing: .5px; }
+
+  @media (max-width: 760px) {
+    .sg, .layer-cols, .mg, .pb-grid, .ig, .tg, .up, .fg { grid-template-columns: 1fr; }
+    .up .ua { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <img class="logo" src="../assets/hireez-wordmark.png" alt="hireEZ">
+    <div class="doc-meta">Competitive Intel · Refreshed Jun 2026</div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <span class="pill">Competitive Intelligence</span>
+    <h1>Metaview <span>×</span> ATS — how interview data<br>reaches the candidate record.</h1>
+    <div class="underline"></div>
+    <p class="subtitle">A complete breakdown of how Metaview detects, processes, and writes interview data into ATSs — the formal <strong>Greenhouse partnership</strong>, the Chrome Extension real-estate strategy, the GV Series B signal, write-back depth per ATS, and the compliance implications landing August 2026.</p>
+  </div>
+
+  <a class="source-link" href="https://docs.google.com/document/d/1KwSLZb17VA2UMOlyB6yhDX33vAMOn4UcR9QGWCrdHis/edit?tab=t.0" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+    Metaview vs hireEZ comparison
+  </a>
+
+  <!-- KEY SIGNALS -->
+  <div class="section">
+    <div class="sh"><span class="sn">00</span><h2>Key signals</h2></div>
+    <div class="sg">
+      <div class="sc">
+        <div class="sc-lbl">Write timing</div>
+        <div class="sc-val">5–10<span class="u"> min</span></div>
+        <div class="sc-sub">Post-call. Syncs to ATS and Metaview dashboard simultaneously.</div>
+      </div>
+      <div class="sc">
+        <div class="sc-lbl">Scorecard fill</div>
+        <div class="sc-val">Partial</div>
+        <div class="sc-sub">Objective fields auto-fill. Subjective / judgment fields skipped by design.</div>
+      </div>
+      <div class="sc">
+        <div class="sc-lbl">GH partner tier</div>
+        <div class="sc-val">Official</div>
+        <div class="sc-sub">Listed in GH Partner Directory. GH publishes own setup docs. API credential whitelisted.</div>
+      </div>
+      <div class="sc">
+        <div class="sc-lbl">Series B (Jun 2025)</div>
+        <div class="sc-val">$50M</div>
+        <div class="sc-sub">$35M round led by GV (Google Ventures). Google Workspace / Meet integration risk.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MECHANISM BY LAYER -->
+  <div class="section">
+    <div class="sh"><span class="sn">01</span><h2>How Metaview updates ATS data — mechanism by layer</h2></div>
+    <div class="layers">
+
+      <div class="layer">
+        <div class="layer-head">
+          <span class="layer-num">LAYER 01</span>
+          <div><div class="layer-name">Auth &amp; connection</div><div class="layer-sub">How Metaview earns write access to the ATS</div></div>
+          <span class="badge b-native">OAuth + REST</span>
+        </div>
+        <div class="layer-cols">
+          <div class="layer-col">
+            <div class="layer-col-lbl">Mechanism</div>
+            <div class="layer-col-body">For native ATSs: <strong>OAuth 2.0</strong> stored in Metaview settings, long-lived token used for all API calls. For Greenhouse specifically: a named <strong>Harvest API Key</strong> scoped to the Metaview partner — "Metaview" is a selectable partner type in GH's credential UI, meaning Greenhouse has whitelisted them at the auth layer, not just in a directory listing.</div>
+          </div>
+          <div class="layer-col">
+            <div class="layer-col-lbl">Trigger</div>
+            <div class="layer-col-body">One-time setup by an ATS admin. Metaview uses the stored credential passively on every call it processes. Bullhorn requires a dedicated API-only account rather than a personal admin login to ensure correct permission scope.</div>
+          </div>
+          <div class="layer-col">
+            <div class="layer-col-lbl">Write access granted</div>
+            <div class="layer-col-body"><strong>Required (read):</strong> candidates, applications, interviews, scorecards, users, stages, departments.<br><br><strong>Optional (write — must be enabled):</strong> add note, add attachment, add candidate, patch candidate, advance/reject. Write permissions are off by default in Greenhouse.</div>
+          </div>
+        </div>
+        <div class="layer-foot"><span class="mk">⚠</span><span><strong>Write permissions are optional in Greenhouse and must be explicitly enabled.</strong> Read-only setup is the default — teams that skip the optional permissions get call detection but zero ATS write-back.</span></div>
+      </div>
+
+      <div class="layer">
+        <div class="layer-head">
+          <span class="layer-num">LAYER 02</span>
+          <div><div class="layer-name">Detection &amp; ATS matching</div><div class="layer-sub">How Metaview resolves which ATS record to write to</div></div>
+          <span class="badge b-manual">Up to 30 min</span>
+        </div>
+        <div class="layer-cols">
+          <div class="layer-col">
+            <div class="layer-col-lbl">Mechanism</div>
+            <div class="layer-col-body">Metaview monitors connected Google or Outlook calendars for interview invites. It cross-references event metadata (participants, job title, time) against ATS records to find the matching <code>candidate_id</code> + <code>application_id</code> + <code>interview_id</code> triple. All subsequent writes depend on this mapping resolving cleanly.</div>
+          </div>
+          <div class="layer-col">
+            <div class="layer-col-lbl">Two trigger paths</div>
+            <div class="layer-col-body"><strong>ATS-Scheduled:</strong> interview created in ATS → calendar invite detected → instant match. Bot joins pre-linked.<br><br><strong>Calendar-Only:</strong> call scheduled outside ATS → retroactive match attempt, up to 30 min. Meeting type must be <code>Job Interview</code> or <code>Debrief</code>.</div>
+          </div>
+          <div class="layer-col">
+            <div class="layer-col-lbl">Failure = no write</div>
+            <div class="layer-col-body">If the mapping fails, no ATS data is written. Common causes: duplicate candidate records, mismatched participant names, uploaded recordings (not live calls), meeting type not set correctly, or candidate record missing in ATS entirely.</div>
+          </div>
+        </div>
+        <div class="layer-foot"><span class="mk">⚠</span><span><strong>Meeting type "Job Interview" or "Debrief" is mandatory</strong> — other types bypass matching logic entirely. Silent failure: no error shown to the recruiter.</span></div>
+      </div>
+
+      <div class="layer">
+        <div class="layer-head">
+          <span class="layer-num">LAYER 03</span>
+          <div><div class="layer-name">AI processing</div><div class="layer-sub">What runs between call end and ATS write</div></div>
+          <span class="badge b-auto">5–10 min</span>
+        </div>
+        <div class="layer-cols">
+          <div class="layer-col">
+            <div class="layer-col-lbl">Mechanism</div>
+            <div class="layer-col-body">Audio (plus optionally video + code for technical interviews) captured live. Post-call pipeline: <strong>transcription</strong> (50+ languages) → <strong>speaker diarization</strong> → <strong>AI analysis</strong> (competency mapping, signal extraction, structured output). The matched ATS record pulls the correct scorecard structure and rubric for extraction context.</div>
+          </div>
+          <div class="layer-col">
+            <div class="layer-col-lbl">Trigger</div>
+            <div class="layer-col-body">Automatic. Fires immediately on call end. Scorecard field labels from the ATS are the AI's extraction targets — specific labels like "Communication style (with examples)" produce filled outputs; vague labels like "General thoughts" produce empty ones. Label quality is an input to this layer.</div>
+          </div>
+          <div class="layer-col">
+            <div class="layer-col-lbl">Output produced</div>
+            <div class="layer-col-body">Structured notes object: per-competency evidence from transcript, candidate signals (salary, motivations, stated experience), a role-specific TLDR summary, and a field-by-field scorecard fill payload mapped to the ATS scorecard schema.</div>
+          </div>
+        </div>
+        <div class="layer-foot"><span class="mk">↳</span><span><strong>ATS scorecard field title quality directly caps what Metaview can extract.</strong> Poorly labeled fields yield blank outputs regardless of transcript quality.</span></div>
+      </div>
+
+      <div class="layer">
+        <div class="layer-head">
+          <span class="layer-num">LAYER 04</span>
+          <div><div class="layer-name">ATS write-back</div><div class="layer-sub">What lands in the ATS record and how</div></div>
+          <span class="badge b-partial">2 tracks</span>
+        </div>
+        <div class="layer-cols">
+          <div class="layer-col">
+            <div class="layer-col-lbl">Track A — automatic</div>
+            <div class="layer-col-body">
+              <div class="mini"><div class="ml g">✓ Interview metadata</div><div class="ms">Dates, stage, job, interviewer — two-way sync</div></div>
+              <div class="mini"><div class="ml g">✓ Metaview note URL</div><div class="ms">Link auto-posted to candidate profile</div></div>
+              <div class="mini"><div class="ml g">✓ AI notes as attachment</div><div class="ms">Full notes written as candidate attachment</div></div>
+              <div class="mini"><div class="ml g">✓ ATS custom fields</div><div class="ms">Structured data pushed to custom field schema</div></div>
+            </div>
+          </div>
+          <div class="layer-col">
+            <div class="layer-col-lbl">Track B — scorecard (3 modes)</div>
+            <div class="layer-col-body">
+              <div class="mini"><div class="ml a">◐ Mode A: ATS auto-fill</div><div class="ms">Objective fields pre-filled. GH + Ashby + Lever + Workday.</div></div>
+              <div class="mini"><div class="ml a">◐ Mode B: Chrome Extension</div><div class="ms">Banner injected into ATS UI. Confirmed: GH + Ashby.</div></div>
+              <div class="mini"><div class="ml a">◐ Mode C: one-click from Metaview</div><div class="ms">"Fill Scorecard" in Metaview UI. Any connected ATS.</div></div>
+            </div>
+          </div>
+          <div class="layer-col">
+            <div class="layer-col-lbl">What never writes</div>
+            <div class="layer-col-body">
+              <div class="nope">✗ Hire / reject decision</div>
+              <div class="nope">✗ Overall candidate rating</div>
+              <div class="nope">✗ Vague / subjective fields</div>
+              <div class="nope">✗ Behavioral / proctoring signals</div>
+              <div class="nope">✗ Stage advancements / rejections</div>
+              <div class="ms" style="margin-top:6px">All require human action. Metaview does not trigger pipeline movement.</div>
+            </div>
+          </div>
+        </div>
+        <div class="layer-foot"><span class="mk">⚠</span><span><strong>Greenhouse Harvest API rate limit: 50 req / 10 sec.</strong> Less mature integrations drop writes silently. Metaview's queue handling for burst scenarios is not publicly documented.</span></div>
+      </div>
+
+      <div class="layer">
+        <div class="layer-head">
+          <span class="layer-num">LAYER 05</span>
+          <div><div class="layer-name">Posting &amp; attribution</div><div class="layer-sub">How writes are signed in the ATS audit trail</div></div>
+          <span class="badge b-never">Config required</span>
+        </div>
+        <div class="layer-cols">
+          <div class="layer-col">
+            <div class="layer-col-lbl">Mechanism</div>
+            <div class="layer-col-body">All comments, notes, and attachments written to the ATS must be attributed to an existing ATS user with sufficient permissions. Metaview resolves the posting account at write time. It does not create new users or post anonymously.</div>
+          </div>
+          <div class="layer-col">
+            <div class="layer-col-lbl">Two configurations</div>
+            <div class="layer-col-body">
+              <div class="mini"><div class="ms" style="font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)">Default</div><code>whole-site-admin@company.com</code><div class="ms" style="margin-top:4px">AI notes attributed to a human. Breaks audit chain.</div></div>
+              <div class="mini" style="margin-top:10px"><div class="ms" style="font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#C2410C">Recommended</div><code>metaview@[company-domain].com</code><div class="ms" style="margin-top:4px">Dedicated site-admin. Notes attributed to "Metaview". EU AI Act compliant.</div></div>
+            </div>
+          </div>
+          <div class="layer-col">
+            <div class="layer-col-lbl">Why this matters</div>
+            <div class="layer-col-body">This is the EU AI Act audit-trail mechanism. From August 2, 2026, AI involvement in hiring must be traceable per-candidate in the ATS record. The dedicated <code>metaview@</code> account makes that trace machine-readable. Not enforced at onboarding — customers who skip it are non-compliant at enforcement.</div>
+          </div>
+        </div>
+        <div class="layer-foot"><span class="mk">⚠</span><span><strong>Not enforced at onboarding.</strong> Customers using the default config have AI-generated content attributed to a human admin account — a live compliance gap from August 2, 2026.</span></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE DIAGRAM -->
+  <div class="section">
+    <div class="sh"><span class="sn">02</span><h2>Data flow architecture</h2></div>
+    <div class="pw">
+      <svg viewBox="0 0 860 320" xmlns="http://www.w3.org/2000/svg" font-family="DM Sans, sans-serif">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#C9CCD1"/></marker>
+          <marker id="arr-acc" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#FF7C37"/></marker>
+        </defs>
+        <rect x="10" y="118" width="108" height="56" rx="8" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+        <text x="64" y="138" text-anchor="middle" fill="#6F777B" font-size="9" font-weight="700" letter-spacing="0.08em">CALL EVENT</text>
+        <text x="64" y="157" text-anchor="middle" fill="#222222" font-size="12" font-weight="700">Interview</text>
+        <text x="64" y="171" text-anchor="middle" fill="#222222" font-size="12" font-weight="700">Starts</text>
+        <circle cx="10" cy="108" r="9" fill="#FFFFFF" stroke="#E2E2E2"/>
+        <text x="10" y="112" text-anchor="middle" fill="#6F777B" font-size="8" font-weight="700">1</text>
+        <line x1="118" y1="146" x2="148" y2="146" stroke="#C9CCD1" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="150" y="96" width="128" height="116" rx="8" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+        <text x="214" y="116" text-anchor="middle" fill="#6F777B" font-size="9" font-weight="700" letter-spacing="0.08em">DETECTION</text>
+        <rect x="162" y="124" width="104" height="34" rx="5" fill="#F5F5F5" stroke="#E2E2E2" stroke-width="1"/>
+        <text x="214" y="139" text-anchor="middle" fill="#00154D" font-size="10" font-weight="700">ATS-Scheduled</text>
+        <text x="214" y="151" text-anchor="middle" fill="#6F777B" font-size="9">immediate match</text>
+        <rect x="162" y="165" width="104" height="34" rx="5" fill="#F5F5F5" stroke="#E2E2E2" stroke-width="1"/>
+        <text x="214" y="180" text-anchor="middle" fill="#B7791F" font-size="10" font-weight="700">Calendar Only</text>
+        <text x="214" y="192" text-anchor="middle" fill="#6F777B" font-size="9">up to 30 min</text>
+        <text x="214" y="222" text-anchor="middle" fill="#C0392B" font-size="9" font-weight="700">⚠ fail → no write</text>
+        <circle cx="150" cy="86" r="9" fill="#FFFFFF" stroke="#E2E2E2"/>
+        <text x="150" y="90" text-anchor="middle" fill="#6F777B" font-size="8" font-weight="700">2</text>
+        <line x1="278" y1="154" x2="314" y2="154" stroke="#C9CCD1" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="316" y="118" width="126" height="72" rx="8" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+        <text x="379" y="138" text-anchor="middle" fill="#6F777B" font-size="9" font-weight="700" letter-spacing="0.08em">PROCESSING</text>
+        <text x="379" y="158" text-anchor="middle" fill="#222222" font-size="12" font-weight="700">AI + Transcription</text>
+        <text x="379" y="174" text-anchor="middle" fill="#6F777B" font-size="9">5–10 min post-call</text>
+        <circle cx="316" cy="108" r="9" fill="#FFFFFF" stroke="#E2E2E2"/>
+        <text x="316" y="112" text-anchor="middle" fill="#6F777B" font-size="8" font-weight="700">3</text>
+        <line x1="442" y1="154" x2="474" y2="154" stroke="#C9CCD1" stroke-width="1.5" marker-end="url(#arr)"/>
+        <rect x="476" y="68" width="142" height="200" rx="8" fill="#FFFFFF" stroke="#E2E2E2" stroke-width="1"/>
+        <text x="547" y="88" text-anchor="middle" fill="#6F777B" font-size="9" font-weight="700" letter-spacing="0.08em">WRITE-BACK</text>
+        <text x="547" y="110" text-anchor="middle" fill="#1F8A5B" font-size="10" font-weight="700">● Metadata (auto)</text>
+        <text x="547" y="124" text-anchor="middle" fill="#6F777B" font-size="8.5">dates · stage · job · interviewer</text>
+        <text x="547" y="142" text-anchor="middle" fill="#1F8A5B" font-size="10" font-weight="700">● Note URL (auto)</text>
+        <text x="547" y="156" text-anchor="middle" fill="#6F777B" font-size="8.5">link added to candidate profile</text>
+        <text x="547" y="174" text-anchor="middle" fill="#1F8A5B" font-size="10" font-weight="700">● Attachments + Fields</text>
+        <text x="547" y="188" text-anchor="middle" fill="#6F777B" font-size="8.5">notes + custom field push</text>
+        <line x1="488" y1="200" x2="606" y2="200" stroke="#E2E2E2" stroke-width="1"/>
+        <text x="547" y="216" text-anchor="middle" fill="#B7791F" font-size="10" font-weight="700">◐ Scorecard (3 modes)</text>
+        <text x="547" y="230" text-anchor="middle" fill="#6F777B" font-size="8.5">GH+Ashby: modes A+B+C</text>
+        <text x="547" y="244" text-anchor="middle" fill="#6F777B" font-size="8.5">Lever: A+C · Workday: C only</text>
+        <text x="547" y="258" text-anchor="middle" fill="#6F777B" font-size="8.5">human always submits</text>
+        <circle cx="476" cy="58" r="9" fill="#FFFFFF" stroke="#E2E2E2"/>
+        <text x="476" y="62" text-anchor="middle" fill="#6F777B" font-size="8" font-weight="700">4</text>
+        <line x1="618" y1="160" x2="656" y2="160" stroke="#FF7C37" stroke-width="1.5" stroke-dasharray="6 3" marker-end="url(#arr-acc)"/>
+        <rect x="658" y="118" width="138" height="72" rx="8" fill="#FFF6F0" stroke="#FF7C37" stroke-width="1.5"/>
+        <text x="727" y="138" text-anchor="middle" fill="#C2410C" font-size="9" font-weight="700" letter-spacing="0.08em">ATS RECORD</text>
+        <text x="727" y="160" text-anchor="middle" fill="#C2410C" font-size="14" font-weight="700">Candidate</text>
+        <text x="727" y="178" text-anchor="middle" fill="#C2410C" font-size="14" font-weight="700">Profile</text>
+        <circle cx="658" cy="108" r="9" fill="#FFFFFF" stroke="#FF7C37"/>
+        <text x="658" y="112" text-anchor="middle" fill="#FF7C37" font-size="8" font-weight="700">5</text>
+        <line x1="10" y1="295" x2="38" y2="295" stroke="#1F8A5B" stroke-width="2"/>
+        <text x="44" y="299" fill="#6F777B" font-size="9">Auto-write</text>
+        <line x1="118" y1="295" x2="146" y2="295" stroke="#FF7C37" stroke-width="2" stroke-dasharray="6 3"/>
+        <text x="152" y="299" fill="#6F777B" font-size="9">Human action required</text>
+        <line x1="280" y1="295" x2="308" y2="295" stroke="#B7791F" stroke-width="2"/>
+        <text x="314" y="299" fill="#6F777B" font-size="9">Partial / conditional</text>
+        <line x1="430" y1="295" x2="458" y2="295" stroke="#C0392B" stroke-width="2" stroke-dasharray="3 3"/>
+        <text x="464" y="299" fill="#6F777B" font-size="9">Failure path</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- AUTH LAYER -->
+  <div class="section">
+    <div class="sh"><span class="sn">03</span><h2>Auth layer</h2></div>
+    <div class="lb acc">
+      <div class="lb-title">Native ATSs — OAuth 2.0 + REST</div>
+      <div class="lb-body">For Greenhouse, Lever, Ashby, Workday, SmartRecruiters, and Bullhorn: <strong>OAuth 2.0</strong> credential stored in Metaview settings. Long-lived token used for all write operations — notes, scorecards, attachments. All writes flow through the ATS's published REST endpoints.</div>
+    </div>
+    <div class="lb gold">
+      <div class="lb-title">Greenhouse — Harvest API Key (named partner credential)</div>
+      <div class="lb-body">Greenhouse uses a partner-specific Harvest API Key. When creating the key in GH's Dev Center, <strong>"Metaview" is a selectable partner type</strong> — Greenhouse has whitelisted Metaview at the credential level and auto-names the key "Metaview Harvest API Key." This is deeper than a marketplace listing; it's auth-layer recognition. Write permissions are optional and must be explicitly enabled.</div>
+    </div>
+    <div class="tw" style="margin-top:14px">
+      <table class="t">
+        <thead><tr><th>Resource</th><th>Method</th><th>Endpoint</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Candidates</td><td><span class="m-get">GET</span></td><td><code>List / Retrieve Candidate</code></td><td><span class="badge b-native">Required</span></td></tr>
+          <tr><td>Candidates</td><td><span class="m-post">POST</span></td><td><code>Add Note / Add Attachment</code></td><td><span class="badge b-zapier">Optional</span></td></tr>
+          <tr><td>Candidates</td><td><span class="m-post">POST</span></td><td><code>Add Candidate / Add Prospect</code></td><td><span class="badge b-zapier">Optional</span></td></tr>
+          <tr><td>Candidates</td><td><span class="m-patch">PATCH</span></td><td><code>Update Candidate</code></td><td><span class="badge b-zapier">Optional</span></td></tr>
+          <tr><td>Applications</td><td><span class="m-get">GET</span></td><td><code>List / Retrieve Application</code></td><td><span class="badge b-native">Required</span></td></tr>
+          <tr><td>Applications</td><td><span class="m-post">POST</span></td><td><code>Advance / Reject / Add</code></td><td><span class="badge b-zapier">Optional</span></td></tr>
+          <tr><td>Interviews</td><td><span class="m-get">GET</span></td><td><code>List Interviews</code></td><td><span class="badge b-native">Required</span></td></tr>
+          <tr><td>Scorecards</td><td><span class="m-get">GET</span></td><td><code>List Scorecards</code></td><td><span class="badge b-native">Required</span></td></tr>
+          <tr><td>Users / Roles / Permissions</td><td><span class="m-get">GET</span></td><td><code>List</code></td><td><span class="badge b-native">Required</span></td></tr>
+          <tr><td>Custom Fields / Job Stages</td><td><span class="m-get">GET</span></td><td><code>List</code></td><td><span class="badge b-zapier">Optional</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout c-gold">
+      <div class="c-lbl">Rate limit risk</div>
+      Greenhouse's Harvest API caps at <strong>50 requests per 10 seconds</strong>. High-volume integrations queue around this. Less mature tools drop writes silently with no failure surfaced to the recruiter. Metaview does not publicly document its queuing strategy for burst scenarios (high-volume staffing, rapid-growth teams).
+    </div>
+    <div class="lb dim">
+      <div class="lb-title">Non-native ATSs — Zapier fallback</div>
+      <div class="lb-body">For ATSs without a native connector: calendar-based bot scheduling still works, but the notes push becomes a customer-built Zapier workflow. Field-level mapping quality depends entirely on what Zapier connectors expose for that ATS — not a first-class write-back.</div>
+    </div>
+  </div>
+
+  <!-- CALL DETECTION -->
+  <div class="section">
+    <div class="sh"><span class="sn">04</span><h2>Call detection &amp; ATS matching</h2></div>
+    <div class="fs">
+      <div class="fsr"><div class="fsl"><div class="fsc">1</div><div class="fsk"></div></div>
+        <div class="fsb"><div class="fst">ATS-Scheduled <span class="badge b-auto">Immediate match</span></div>
+          <div class="fsp">Interview created directly in the connected ATS → calendar invite detected → instant call-to-record mapping. Metaview bot joins pre-linked. No manual action required. The most reliable path — the one Metaview is designed around.</div></div></div>
+      <div class="fsr"><div class="fsl"><div class="fsc">2</div><div class="fsk"></div></div>
+        <div class="fsb"><div class="fst">Calendar-Only (non-ATS-scheduled) <span class="badge b-manual">Up to 30 min</span></div>
+          <div class="fsp">Call scheduled via Google Calendar or Outlook independently of the ATS. Metaview still detects and joins, then retroactively attempts to match to an ATS record post-call. Resolution can take up to 30 minutes. <strong>Critical requirement:</strong> meeting type must be set to <code>Job Interview</code> or <code>Debrief</code> — other types bypass matching entirely.</div></div></div>
+      <div class="fsr"><div class="fsl"><div class="fsc bad">!</div></div>
+        <div class="fsb"><div class="fst">Match failure conditions <span class="badge b-never">Silent failure → no write</span></div>
+          <div class="fsp" style="margin-bottom:4px">When any of these are present, ATS sync fails silently. Requires contacting Metaview support with candidate + application IDs:</div>
+          <div class="fg">
+            <div class="fi"><div class="fd"></div><div class="ft">Candidate record missing in ATS entirely</div></div>
+            <div class="fi"><div class="fd"></div><div class="ft">Duplicate call records or duplicate candidate entries</div></div>
+            <div class="fi"><div class="fd"></div><div class="ft">Data mismatch — wrong or missing participants vs. ATS</div></div>
+            <div class="fi"><div class="fd"></div><div class="ft">Meeting type NOT set to "Job Interview" or "Debrief"</div></div>
+            <div class="fi"><div class="fd"></div><div class="ft">Uploaded recording (not a live call) — insufficient data</div></div>
+            <div class="fi"><div class="fd"></div><div class="ft">Candidate email/name in invite doesn't match ATS exactly</div></div>
+          </div></div></div>
+    </div>
+  </div>
+
+  <!-- WRITE TIMING -->
+  <div class="section">
+    <div class="sh"><span class="sn">05</span><h2>Post-call processing &amp; write timing</h2></div>
+    <div class="tg">
+      <div class="lb acc">
+        <div class="lb-title">Writes automatically <span class="badge b-auto" style="margin-left:6px">Zero recruiter action</span></div>
+        <div style="margin-top:12px">
+          <div class="mini"><div class="ml g">✓ Interview metadata</div><div class="ms">Dates, interviewer, stage, job — two-way sync</div></div>
+          <div class="mini"><div class="ml g">✓ Metaview note URL</div><div class="ms">Link auto-added to candidate profile</div></div>
+          <div class="mini"><div class="ml g">✓ Candidate attachment</div><div class="ms">Full AI notes as attachment on the candidate record</div></div>
+          <div class="mini"><div class="ml g">✓ ATS custom fields</div><div class="ms">Structured report data — queryable for BI downstream</div></div>
+        </div>
+      </div>
+      <div class="lb gold">
+        <div class="lb-title">Still requires human action <span class="badge b-manual" style="margin-left:6px">Recruiter step</span></div>
+        <div style="margin-top:12px">
+          <div class="mini"><div class="ml a">◐ Scorecard write-back (3 modes)</div><div class="ms">AI pre-fills objective fields; recruiter fills judgment fields and submits</div></div>
+          <div class="mini"><div class="ml a">◐ Chrome Extension autofill</div><div class="ms">Recruiter opens scorecard, clicks the banner, reviews, submits</div></div>
+          <div class="mini"><div class="ml a">◐ Full AI notes to profile</div><div class="ms">One-click post from Metaview UI — not automatic for all configs</div></div>
+          <div class="mini"><div class="ml a">◐ Sourced candidate add</div><div class="ms">Adding AI-sourced candidates triggered by recruiter, not auto-pushed</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="callout c-acc">
+      <div class="c-lbl">Timing benchmark</div>
+      Notes available <strong>5–10 minutes after the call ends</strong>. 60+ minute calls take slightly longer. Sync to ATS and the Metaview dashboard happens simultaneously. Per Metaview's own benchmark: fast enough for a hiring manager to review before their next back-to-back meeting.
+    </div>
+  </div>
+
+  <!-- POSTING IDENTITY -->
+  <div class="section">
+    <div class="sh"><span class="sn">06</span><h2>Posting identity &amp; audit attribution</h2></div>
+    <p class="lead">All writes to the ATS must be attributed to an ATS user account. Metaview resolves the posting account at write time in two configurations:</p>
+    <div class="up">
+      <div class="ub"><div class="ul">Default (not recommended)</div><div class="uv">whole-site-admin@company.com</div><p>AI-generated content attributed to a human admin. Breaks the audit chain. EU AI Act non-compliant.</p></div>
+      <div class="ua">→</div>
+      <div class="ub rec"><div class="ul">Recommended (EU AI Act compliant)</div><div class="uv">metaview@[company-domain].com</div><p>Dedicated full site-admin account. Notes attributed to "Metaview". Clean machine-origin audit trail.</p></div>
+    </div>
+    <div class="callout c-dng">
+      <div class="c-lbl">Compliance gap — not enforced at onboarding</div>
+      The dedicated <code>metaview@</code> account requires manual customer creation and configuration. It is not enforced at onboarding. Customers who skip this step will have AI-generated notes attributed to a human admin account — breaking the per-candidate audit chain required under EU AI Act from August 2, 2026.
+    </div>
+  </div>
+
+  <!-- SCORECARD MODES -->
+  <div class="section">
+    <div class="sh"><span class="sn">07</span><h2>Scorecard write-back — 3 modes</h2></div>
+    <div class="callout c-acc" style="margin-top:0;margin-bottom:18px">
+      <div class="c-lbl">Architecture principle</div>
+      Scorecard write-back is <strong>never fully automatic</strong>. Metaview pre-populates objective fields from transcript evidence, but always requires human review and submission. This is a deliberate design decision — Metaview's regulatory positioning against EU AI Act "automated decision-making" classification.
+    </div>
+    <div class="mg">
+      <div class="mc">
+        <div class="mc-id">MODE A</div>
+        <div class="mc-title">ATS-side auto-fill</div>
+        <div style="margin-bottom:12px"><span class="badge b-partial">Partial auto</span></div>
+        <div class="mc-body">After processing, Metaview pre-fills <strong>objective scorecard fields</strong> from the transcript — factual answers to well-defined questions.<br><br>Vague, subjective, or judgment fields are <strong>intentionally skipped</strong>. Field title quality determines fill quality: "General thoughts" → skipped; "Communication style (with examples)" → filled.</div>
+        <div class="mc-ats"><span class="badge b-native">Greenhouse</span><span class="badge b-native">Ashby</span><span class="badge b-native">Lever</span><span class="badge b-native">Workday</span></div>
+        <div class="mc-foot"><strong>Trigger:</strong> Automatic post-processing<br><strong>Human step:</strong> Fill subjective fields → submit</div>
+      </div>
+      <div class="mc">
+        <div class="mc-id">MODE B</div>
+        <div class="mc-title">Chrome Extension overlay</div>
+        <div style="margin-bottom:12px"><span class="badge b-manual">Human initiated</span></div>
+        <div class="mc-body">The Metaview Chrome Extension (also Edge-compatible) <strong>injects a banner into the ATS web UI</strong> — not a native ATS feature. It appears at the top of the scorecard page: <code>Autofill with Metaview</code>.<br><br>Clicking fills objective sections. <strong>Will not overwrite sections already filled.</strong> Enterprise customers can configure a section titled <code>"Metaview Notes"</code> to pull the full note template.</div>
+        <div class="mc-ats"><span class="badge b-auto">Greenhouse ✓</span><span class="badge b-auto">Ashby ✓</span><span class="badge b-partial">Lever (implied)</span><span class="badge b-never">Workday ✗</span></div>
+        <div class="mc-foot"><strong>Trigger:</strong> Recruiter clicks banner inside ATS<br><strong>Human step:</strong> Review → add evaluation → submit</div>
+      </div>
+      <div class="mc">
+        <div class="mc-id">MODE C</div>
+        <div class="mc-title">One-click from Metaview UI</div>
+        <div style="margin-bottom:12px"><span class="badge b-manual">Human initiated</span></div>
+        <div class="mc-body">From within Metaview's interface, after processing, the matched ATS scorecard surfaces inline. The recruiter clicks <code>Fill Scorecard</code> — opening the scorecard in the ATS pre-populated with Metaview's output.<br><br>Works for users who review calls in Metaview first, then jump to the ATS. Reverse entry point vs. the Chrome Extension flow.</div>
+        <div class="mc-ats"><span class="badge b-native">All native ATSs</span></div>
+        <div class="mc-foot"><strong>Trigger:</strong> Recruiter clicks "Fill Scorecard" in Metaview<br><strong>Human step:</strong> Review, personalize, add evaluation, submit</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GREENHOUSE PARTNERSHIP -->
+  <div class="section">
+    <div class="sh"><span class="sn">08</span><h2>Greenhouse partnership — depth &amp; structure</h2></div>
+    <div class="pb-grid">
+      <div class="pb-card">
+        <div class="pb-title">Partner directory listing</div>
+        <div class="pb-body">Metaview has an official listing at <code>integrations.greenhouse.com/partners/metaview</code> — inside Greenhouse's curated integration catalog, not just a third-party marketplace. GH describes Metaview as one of the four most-used integrations alongside Calendly, Checkr, and Slack.</div>
+      </div>
+      <div class="pb-card">
+        <div class="pb-title">Greenhouse's own setup docs</div>
+        <div class="pb-body">Greenhouse publishes its own support article at <code>support.greenhouse.io</code> describing how to configure the Metaview integration, which API permissions to enable, and troubleshooting steps. Greenhouse takes support ownership for the integration — not just Metaview.</div>
+      </div>
+      <div class="pb-card">
+        <div class="pb-title">2025 partner program revamp</div>
+        <div class="pb-body">Greenhouse relaunched its Partner Program in early 2025 with a tiered structure reflecting "strategic alignment, customer impact, and strength of integrations." Metaview sits in the interview-intelligence category. Tiered status correlates with co-marketing and joint go-to-market.</div>
+      </div>
+    </div>
+    <div class="callout c-navy">
+      <div class="c-lbl">GV (Google Ventures) Series B — June 2025</div>
+      Metaview raised a <strong>$35M Series B led by GV (Google Ventures)</strong> in June 2025, bringing total funding to $50M. GV is Google's venture arm with deep ties to Google Workspace, Meet, and Calendar. The strategic signal: Metaview likely has a roadmap toward tighter Google Meet transcript API integration — potentially removing the Notetaker bot on Google Meet calls entirely. This would close one of their current weak spots (bot-join detection by candidates) and is worth monitoring for EZ Agent's architecture decisions.
+    </div>
+  </div>
+
+  <!-- CHROME EXT COVERAGE -->
+  <div class="section">
+    <div class="sh"><span class="sn">09</span><h2>Chrome Extension — ATS coverage &amp; architecture</h2></div>
+    <div class="lb acc">
+      <div class="lb-title">What the Chrome Extension actually is</div>
+      <div class="lb-body">The Chrome Extension is <strong>not a native Greenhouse or Ashby feature</strong>. It is a browser extension that injects Metaview UI elements directly into ATS web pages — specifically, a banner at the top of scorecard pages reading "Autofill with Metaview." Greenhouse and Ashby endorse it (their own docs reference it), but it is built and maintained by Metaview. Each ATS requires separate engineering to support the extension's DOM injection — it is not automatic for every ATS.</div>
+    </div>
+    <div class="tw" style="margin-top:14px">
+      <table class="t">
+        <thead><tr><th>ATS</th><th>Chrome Ext status</th><th>Confirmation source</th><th>Entry point in ATS</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Greenhouse</strong></td><td><span class="badge b-auto">Confirmed</span></td><td class="sm">Metaview help docs + GH's own support article</td><td class="sm">Top of scorecard page in GH web UI</td></tr>
+          <tr><td><strong>Ashby</strong></td><td><span class="badge b-auto">Confirmed</span></td><td class="sm">Metaview help docs (Ashby) + LinkedIn announcement</td><td class="sm">Interview Briefing → "Your Feedback" tab</td></tr>
+          <tr><td><strong>Lever</strong></td><td><span class="badge b-partial">Implied</span></td><td class="sm">Metaview claims Lever write-back; Ext not confirmed in Lever docs</td><td class="sm">Unknown — likely feedback form in Lever UI</td></tr>
+          <tr><td><strong>Workday</strong></td><td><span class="badge b-never">Not confirmed</span></td><td class="sm">No public docs. Workday's UI architecture differs significantly</td><td class="sm">N/A — extension not documented</td></tr>
+          <tr><td><strong>All others</strong></td><td><span class="badge b-never">Not supported</span></td><td class="sm">Each ATS requires separate DOM-injection engineering</td><td class="sm">Use Mode C (one-click from Metaview) instead</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout c-gold">
+      <div class="c-lbl">Strategic implication — screen real estate</div>
+      Having the Chrome Extension render inside both Greenhouse and Ashby means Metaview has claimed real estate on the recruiter's screen <strong>inside the ATS platforms themselves</strong> — not just in their own app. When an interviewer opens a scorecard in Greenhouse or Ashby, a Metaview banner is the first thing they see. This is a distribution moat: Metaview's brand and workflow are present at the decision moment inside competitor platforms.
+    </div>
+  </div>
+
+  <!-- LIMITATIONS -->
+  <div class="section">
+    <div class="sh"><span class="sn">10</span><h2>What Metaview cannot write to ATS</h2></div>
+    <div class="tw">
+      <table class="t">
+        <thead><tr><th>Data type</th><th>Status</th><th>Why blocked</th><th>Implication</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Hire / reject decision</strong></td><td><span class="badge b-never">Never</span></td><td class="sm">Metaview does not evaluate candidates or make hiring decisions — explicit policy</td><td class="sm">Required under EEOC, GDPR, EU AI Act prohibited-AI classification</td></tr>
+          <tr><td><strong>Overall candidate rating</strong></td><td><span class="badge b-never">Never</span></td><td class="sm">Whole-candidate "Recommended / Not Recommended" requires personal judgment</td><td class="sm">The most important field on a GH scorecard is always blank from Metaview</td></tr>
+          <tr><td><strong>Vague / subjective fields</strong></td><td><span class="badge b-never">Skipped</span></td><td class="sm">Fields like "General Thoughts" or "Cultural Fit" yield no extractable signal</td><td class="sm">Scorecard label quality directly caps what Metaview fills</td></tr>
+          <tr><td><strong>Proctoring / behavioral signals</strong></td><td><span class="badge b-never">Not pushed</span></td><td class="sm">Tab switches, clipboard flags, copy-paste events captured but not surfaced</td><td class="sm">Recruiter sees pass/fail without behavioral context during the call</td></tr>
+          <tr><td><strong>Stage advancements / rejections</strong></td><td><span class="badge b-never">Never</span></td><td class="sm">Advance/reject permissions exist in API scope but unused for automation</td><td class="sm">Pipeline movement always requires human action</td></tr>
+          <tr><td><strong>Non-native ATS notes</strong></td><td><span class="badge b-zapier">Zapier only</span></td><td class="sm">No native write-back; customer must build and maintain a Zapier workflow</td><td class="sm">Field-level mapping depends on Zapier connector depth, not Metaview's</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ATS MATRIX -->
+  <div class="section" style="padding-bottom:16px">
+    <div class="sh"><span class="sn">11</span><h2>ATS support matrix</h2></div>
+    <div class="tw">
+      <table class="t">
+        <thead><tr><th>ATS</th><th>Integration</th><th>Mode A</th><th>Mode B</th><th>Mode C</th><th>Auto-sched</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Greenhouse</strong></td><td><span class="badge b-native">Native OAuth</span></td><td><span class="badge b-auto">✓</span></td><td><span class="badge b-auto">✓</span></td><td><span class="badge b-auto">✓</span></td><td><span class="badge b-auto">Yes</span></td><td class="sm">Official Partner Directory. GH publishes own docs. Credential whitelisted. Deepest integration.</td></tr>
+          <tr><td><strong>Ashby</strong></td><td><span class="badge b-native">Native OAuth</span></td><td><span class="badge b-auto">✓</span></td><td><span class="badge b-auto">✓</span></td><td><span class="badge b-auto">✓</span></td><td><span class="badge b-auto">Yes</span></td><td class="sm">Metaview calls Ashby's API "strongest in category." All 3 modes confirmed.</td></tr>
+          <tr><td><strong>Lever</strong></td><td><span class="badge b-native">Native OAuth</span></td><td><span class="badge b-auto">✓</span></td><td><span class="badge b-partial">Implied</span></td><td><span class="badge b-auto">✓</span></td><td><span class="badge b-auto">Yes</span></td><td class="sm">Modes A + C confirmed. Chrome Ext not explicitly documented for Lever.</td></tr>
+          <tr><td><strong>Workday</strong></td><td><span class="badge b-native">Native OAuth</span></td><td><span class="badge b-partial">Partial</span></td><td><span class="badge b-never">No</span></td><td><span class="badge b-auto">✓</span></td><td><span class="badge b-auto">Yes</span></td><td class="sm">Mode C confirmed. Ext not confirmed — UI differs. Re-applicant double-create risk.</td></tr>
+          <tr><td><strong>SmartRecruiters</strong></td><td><span class="badge b-native">Native OAuth</span></td><td><span class="badge b-partial">Partial</span></td><td><span class="badge b-never">Unknown</span></td><td><span class="badge b-auto">✓</span></td><td><span class="badge b-auto">Yes</span></td><td class="sm">Native two-way integration. Chrome Ext not documented.</td></tr>
+          <tr><td><strong>Bullhorn</strong></td><td><span class="badge b-native">Native OAuth</span></td><td><span class="badge b-manual">Manual</span></td><td><span class="badge b-never">Unknown</span></td><td><span class="badge b-auto">✓</span></td><td><span class="badge b-auto">Yes</span></td><td class="sm">One-click notes push. Default action "No Action." Dedicated API account required.</td></tr>
+          <tr><td><strong>SAP SuccessFactors</strong></td><td><span class="badge b-native">Native</span></td><td><span class="badge b-partial">Partial</span></td><td><span class="badge b-never">Unknown</span></td><td><span class="badge b-auto">✓</span></td><td><span class="badge b-auto">Yes</span></td><td class="sm">Auto-records and syncs notes. Chrome Ext not documented.</td></tr>
+          <tr><td><strong>Taleo / BrassRing / Homerun</strong></td><td><span class="badge b-native">Native</span></td><td><span class="badge b-partial">Partial</span></td><td><span class="badge b-never">Unknown</span></td><td><span class="badge b-auto">✓</span></td><td><span class="badge b-auto">Yes</span></td><td class="sm">Auto-records scheduled calls, syncs notes. Mode B not documented.</td></tr>
+          <tr><td><strong>All other ATSs</strong></td><td><span class="badge b-zapier">Zapier</span></td><td><span class="badge b-never">No</span></td><td><span class="badge b-never">No</span></td><td><span class="badge b-manual">Partial</span></td><td><span class="badge b-partial">Cal only</span></td><td class="sm">Calendar detection works. Notes push needs Zapier. No scorecard write-back.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- COMPLIANCE -->
+  <div class="section">
+    <div class="sh"><span class="sn">12</span><h2>Compliance architecture</h2></div>
+    <div class="tw">
+      <div style="padding:6px 22px">
+        <div class="tr-row">
+          <div class="tr-date">IN EFFECT</div>
+          <div class="tr-body"><strong>NYC Local Law 144</strong> — Already active. Any automated employment decision tool must have an annual bias audit and provide written notice to candidates before use. Metaview's ATS write-back creates per-candidate activity records. However, the bias audit must cover the AI model itself — not just the output artifact that lands in the ATS.</div>
+        </div>
+        <div class="tr-row">
+          <div class="tr-date dng">AUG 2, 2026</div>
+          <div class="tr-body"><strong>EU AI Act enforcement</strong> — High-risk AI classification for hiring tools. Requirements: (1) documented bias audits, (2) instructions for use, (3) per-candidate audit trail. <strong>That trail must live in the ATS — not in the vendor's workspace.</strong> Metaview's write-back to ATS custom fields is architecturally positioned for this. The dedicated <code>metaview@company.com</code> account is the audit-attribution mechanism. Customers who haven't configured it will be non-compliant at enforcement.</div>
+        </div>
+        <div class="tr-row">
+          <div class="tr-date">DESIGN HEDGE</div>
+          <div class="tr-body"><strong>Why Metaview skips subjective fields — the actual reason.</strong> By never auto-filling judgment fields and never auto-submitting scorecards, Metaview avoids triggering the EU AI Act's "automated decision-making" classification. The human submission step is both a product guardrail and a legal positioning move. This explains why it won't change even as their AI becomes more capable.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRATEGIC GAPS — charcoal band -->
+  <div class="band">
+    <span class="pill">hireEZ Context</span>
+    <h2>Strategic gaps</h2>
+    <div class="sub">Where Metaview's architecture leaves room — and where it threatens. Six openings worth carrying into product and GTM conversations.</div>
+    <div class="ig">
+      <div class="ic">
+        <div class="ic-tag">Architecture gap</div>
+        <div class="ic-title">Subjective fields are permanently unclaimed</div>
+        <div class="ic-body">Metaview refuses to fill subjective scorecard fields — by design and regulatory positioning. Any tool that delivers a structured <strong>verdict + evidence + implication</strong> into the ATS with explicit human sign-off occupies territory Metaview has intentionally vacated. That's the position hireEZ AI Screening's output should target in the ATS record.</div>
+      </div>
+      <div class="ic">
+        <div class="ic-tag">Distribution threat</div>
+        <div class="ic-title">Chrome Extension claims ATS real estate</div>
+        <div class="ic-body">The Chrome Extension rendering inside both Greenhouse and Ashby means Metaview's brand is present at the decision moment <strong>inside the ATS platforms where recruiters live</strong>. This is a distribution moat — surfacing during scorecard review regardless of whether the recruiter opened Metaview that day. Expanding to Lever would make it near-total.</div>
+      </div>
+      <div class="ic">
+        <div class="ic-tag">Funding signal</div>
+        <div class="ic-title">GV = Google Workspace integration risk</div>
+        <div class="ic-body">GV's $35M Series B creates a credible path to deeper Google Meet / Calendar API integration. If Metaview can use the Meet transcript API server-side (eliminating the bot-join for Google Meet), they close their biggest UX gap and match hireEZ's server-to-server architecture. Monitor for a Meet server-to-server announcement within 12–18 months.</div>
+      </div>
+      <div class="ic">
+        <div class="ic-tag">Execution gap</div>
+        <div class="ic-title">Scorecard submit always requires a recruiter</div>
+        <div class="ic-body">Pre-fill is not a closed loop. The recruiter must remember to open the scorecard, review, and submit. Any integration that reduces or eliminates that step — or embeds it into an async review model — has a workflow advantage. The "Metaview writes notes, recruiter submits" workflow adds latency that hireEZ's pipeline-native model doesn't.</div>
+      </div>
+      <div class="ic">
+        <div class="ic-tag">Reliability gap</div>
+        <div class="ic-title">Silent write failures at scale</div>
+        <div class="ic-body">GH's 50 req/10s rate limit creates a silent failure window for high-volume customers. Metaview's queuing strategy is undocumented. Staffing agencies and rapid-growth teams are most exposed — dropped ATS writes with no error surfaced. A high-volume discovery call is a chance to surface this as a reliability risk.</div>
+      </div>
+      <div class="ic">
+        <div class="ic-tag">Compliance gap</div>
+        <div class="ic-title">Audit trail setup is manual</div>
+        <div class="ic-body">The <code>metaview@company.com</code> account needed for EU AI Act audit attribution is not enforced at onboarding. Customers who skip it have AI notes attributed to a human admin. This is a live compliance risk for their EU customer base — and a conversation opener for hireEZ where compliance is a deciding factor.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span class="fm">Competitive Intelligence Brief · Interview Intelligence Layer · Confidential</span>
+    <img class="logo-sm" src="../assets/hireez-wordmark.png" alt="hireEZ">
+  </div>
+
+</div>
+</body>
+</html>
