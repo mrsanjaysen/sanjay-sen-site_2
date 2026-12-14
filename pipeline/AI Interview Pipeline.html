@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=1440" />
+<title>hireEZ — AI on Interview Pipeline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../assets/colors_and_type.css" />
+<link rel="stylesheet" href="app.css" />
+
+<!-- Code-referenced assets (in JS strings) — lifted for the standalone bundler -->
+<meta name="ext-resource-dependency" content="../assets/avatars/01.jpg" data-resource-id="av01" />
+<meta name="ext-resource-dependency" content="../assets/avatars/02.jpg" data-resource-id="av02" />
+<meta name="ext-resource-dependency" content="../assets/avatars/03.jpg" data-resource-id="av03" />
+<meta name="ext-resource-dependency" content="../assets/avatars/04.jpg" data-resource-id="av04" />
+<meta name="ext-resource-dependency" content="../assets/avatars/05.jpg" data-resource-id="av05" />
+<meta name="ext-resource-dependency" content="../assets/ez-logo.png" data-resource-id="ezLogo" />
+<meta name="ext-resource-dependency" content="../assets/hireez-wordmark.png" data-resource-id="wordmark" />
+<meta name="ext-resource-dependency" content="../assets/outlook-calendar.png" data-resource-id="outlookCal" />
+
+<script>
+/* Standalone asset remap. The bundler inlines each meta dependency above and
+   exposes a blob URL on window.__resources[id] (it also STRIPS the meta tags),
+   so we key a filename->blob table off __resources by our known resource ids.
+   Runtime React inline-style backgrounds and <img>/<image-slot> srcs that use
+   ../assets paths are rewritten to blobs — matched by filename tail so it works
+   whether the browser has left the value relative or normalized it to absolute.
+   In dev (no bundler) __resources is absent -> table stays empty -> a no-op. */
+(function () {
+  var IDS = { '01.jpg':'av01','02.jpg':'av02','03.jpg':'av03','04.jpg':'av04','05.jpg':'av05',
+    'hireez-wordmark.png':'wordmark','ez-logo.png':'ezLogo','outlook-calendar.png':'outlookCal' };
+  var table = {}; // filename -> blob url
+  function build() {
+    var res = window.__resources || {};
+    Object.keys(IDS).forEach(function (fn) { if (res[IDS[fn]]) table[fn] = res[IDS[fn]]; });
+  }
+  var FN = /[^/"')?#]+\.(?:jpg|jpeg|png|svg|webp|gif)/gi;
+  function toBlob(u) {
+    if (!u || u.indexOf('blob:') === 0 || u.indexOf('data:') === 0) return u;
+    var m = u.match(/([^/"')?#]+\.(?:jpg|jpeg|png|svg|webp|gif))(?:[?#][^"')]*)?$/i);
+    if (m && table[m[1]]) return table[m[1]];
+    return u;
+  }
+  function subUrls(v) { return v.replace(/url\((['"]?)([^'")]+)\1\)/gi, function (_, q, u) { return 'url(' + q + toBlob(u) + q + ')'; }); }
+  function remap(el) {
+    if (el.nodeType !== 1) return;
+    var tag = el.tagName;
+    if (tag === 'IMG' || tag === 'IMAGE-SLOT') {
+      var s = el.getAttribute('src'); if (s) { var nb = toBlob(s); if (nb !== s) el.setAttribute('src', nb); }
+    }
+    var st = el.style;
+    if (st && st.backgroundImage && st.backgroundImage.indexOf('url(') > -1) {
+      var nbg = subUrls(st.backgroundImage); if (nbg !== st.backgroundImage) st.backgroundImage = nbg;
+    }
+  }
+  function sweep(root) { remap(root); if (root.querySelectorAll) root.querySelectorAll('*').forEach(remap); }
+  function start() {
+    build();
+    if (!Object.keys(table).length) return; // dev: nothing to remap
+    sweep(document.documentElement);
+    new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var mu = muts[i];
+        if (mu.type === 'attributes') remap(mu.target);
+        else if (mu.addedNodes) mu.addedNodes.forEach(function (n) { if (n.nodeType === 1) sweep(n); });
+      }
+    }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['src', 'style'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+</head>
+<body>
+  <template id="__bundler_thumbnail" data-bg-color="#0071c5">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="800" fill="#0071c5"/>
+      <rect x="360" y="250" width="480" height="300" rx="20" fill="#ffffff"/>
+      <circle cx="470" cy="340" r="34" fill="#8bd2bd"/>
+      <rect x="525" y="320" width="230" height="16" rx="8" fill="#e6e6e8"/>
+      <rect x="525" y="352" width="150" height="14" rx="7" fill="#eceef1"/>
+      <rect x="400" y="420" width="400" height="14" rx="7" fill="#eceef1"/>
+      <rect x="400" y="452" width="320" height="14" rx="7" fill="#eceef1"/>
+      <rect x="400" y="495" width="120" height="34" rx="8" fill="#0071c5"/>
+      <path d="M735 300 l14 0 0 -14 M735 300 a34 34 0 0 1 40 -33" stroke="#ffc021" stroke-width="8" fill="none" stroke-linecap="round"/>
+    </svg>
+  </template>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script src="./image-slot.js"></script>
+  <script type="text/babel" src="./Primitives.jsx"></script>
+  <script type="text/babel" src="./data.jsx"></script>
+  <script type="text/babel" src="./TopNav.jsx"></script>
+  <script type="text/babel" src="./ProjectChrome.jsx"></script>
+  <script type="text/babel" src="./InterviewTable.jsx"></script>
+  <script type="text/babel" src="./PipelineView.jsx"></script>
+  <script type="text/babel" src="./StepNav.jsx"></script>
+  <script type="text/babel" src="./AdvanceDrawer.jsx"></script>
+  <script type="text/babel" src="./ProfileDrawer.jsx"></script>
+  <script type="text/babel" src="./ScorecardDrawer.jsx"></script>
+  <script type="text/babel" src="./Gmail.jsx"></script>
+  <script type="text/babel" src="./SummaryEmail.jsx"></script>
+  <script type="text/babel" src="./Zoom.jsx"></script>
+  <script type="text/babel" src="./BrowserShell.jsx"></script>
+  <script type="text/babel" src="./InterviewQuestions.jsx"></script>
+  <script type="text/babel" src="./Overview.jsx"></script>
+  <script type="text/babel" src="./CrmPipeline.jsx"></script>
+  <script type="text/babel" src="./AdminSettings.jsx"></script>
+  <script type="text/babel" src="./AdminConsole.jsx"></script>
+  <script type="text/babel" src="./App.jsx"></script>
+</body>
+</html>
