@@ -15,12 +15,13 @@
 </head>
 <body data-page="work">
 
-<section class="gate">
+<section class="gate gate-slim">
   <div>
-    <div class="tag reveal" style="margin-bottom:32px">My work · Protected</div>
-    <h1 class="h-xl" data-lines="0.3">The work is<br>behind a door.</h1>
-    <p class="muted reveal d2" style="margin:28px 0 40px;max-width:44ch">My case studies show real product screens and internal numbers, so I share them with people I’m talking to. You’ll find the password on my resume.<br><br>Don’t have it? Just <a class="accent" target="_blank" rel="noopener" href="mailto:contact@sanjaysen.me?subject=Password%20request%3A%20portfolio%20case%20studies&amp;body=Hi%20Sanjay%2C%0A%0AI%E2%80%99d%20like%20to%20see%20your%20case%20studies.%20Could%20you%20share%20the%20password%20for%20your%20Work%20page%3F%0A%0AA%20little%20about%20me%3A%0AName%3A%0ACompany%20and%20role%3A%0AWhat%20I%E2%80%99m%20looking%20for%3A%0A%0AThanks!">ask me</a>.</p>
-    <form id="gate-form" class="gate-form reveal d3" autocomplete="off">
+    <div class="tag reveal">My work · Protected</div>
+    <h1 class="h-lg reveal">Case studies, on request.</h1>
+    <p class="muted reveal d1">They show real product screens and internal numbers. The password is on my resume, or just <a class="accent" target="_blank" rel="noopener" href="mailto:contact@sanjaysen.me?subject=Password%20request%3A%20portfolio%20case%20studies&amp;body=Hi%20Sanjay%2C%0A%0AI%E2%80%99d%20like%20to%20see%20your%20case%20studies.%20Could%20you%20share%20the%20password%20for%20your%20Work%20page%3F%0A%0AA%20little%20about%20me%3A%0AName%3A%0ACompany%20and%20role%3A%0AWhat%20I%E2%80%99m%20looking%20for%3A%0A%0AThanks!">ask me</a>.</p>
+  </div>
+  <form id="gate-form" class="gate-form reveal d2" autocomplete="off">
       <label class="small muted" for="pw">Password</label>
       <div class="field">
         <input id="pw" type="password" placeholder="Enter password" required autofocus>
@@ -34,18 +35,6 @@
       </div>
       <div class="gate-msg" aria-live="polite"></div>
     </form>
-  </div>
-  <div class="lock-ring reveal d2" aria-hidden="true">
-    <svg class="spin" viewBox="0 0 200 200">
-      <defs><path id="circ" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
-      <text font-family="DM Mono, monospace" font-size="11.5" fill="#403b3b" letter-spacing="3.2">
-        <textPath href="#circ">CASE STUDIES · RESUME · PORTFOLIO · CASE STUDIES · RESUME · PORTFOLIO ·</textPath>
-      </text>
-    </svg>
-    <div class="core">
-      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-    </div>
-  </div>
 </section>
 
 <!-- What I've led: public summary shown under the password box (hidden once unlocked) -->

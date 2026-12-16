@@ -1327,3 +1327,13 @@ body.unlocked .led-sec { display: none; }
 .gate { min-height: 0; background: var(--bg-2); padding: clamp(120px, 12vw, 160px) var(--pad) clamp(48px, 5vw, 72px); }
 .gate .lock-ring { width: min(280px, 60vw); }
 .led-sec.resume-band { background: var(--bg); }
+
+/* My work gate, slim: one band with the copy on the left and the password field on the right */
+.gate.gate-slim { grid-template-columns: 1.3fr 1fr; align-items: end; padding: clamp(96px, 9vw, 120px) var(--pad) clamp(32px, 3vw, 44px); }
+.gate-slim .tag { margin-bottom: 14px; }
+.gate-slim .h-lg { font-size: clamp(30px, 3.2vw, 48px); }
+.gate-slim p { margin-top: 10px; max-width: 54ch; }
+.gate-slim .gate-form { gap: 4px; width: 100%; justify-self: end; }
+.gate-slim .gate-form > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.gate-slim .field input { font-size: clamp(20px, 1.8vw, 26px); padding: 10px 0; }
+@media (max-width: 900px) { .gate.gate-slim { grid-template-columns: 1fr; align-items: start; gap: 24px; } .gate-slim .gate-form { justify-self: start; } }
