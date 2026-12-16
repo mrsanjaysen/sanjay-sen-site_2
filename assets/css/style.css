@@ -1259,3 +1259,7 @@ section.section { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
 .testi-avatars button:hover img, .testi-avatars button.is-active img { filter: none; opacity: 1; }
 /* No 01/02 counter on the testimonials, so no indent for it */
 .testi .testi-item blockquote { text-indent: 0; }
+
+/* Testimonials heading: centred like My perspectives, same gap below it; quotes stay left-aligned */
+.testi > .tag { text-align: center; justify-content: center; }
+.testi .testi-wrap { padding-top: 0; padding-bottom: 0; }
