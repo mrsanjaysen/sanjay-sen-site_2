@@ -1354,3 +1354,10 @@ body.unlocked .led-sec { display: none; }
 .gate-slim .field button { color: var(--text); }
 .gate-slim .field button:hover { color: #fff; }
 .gate-slim .gate-msg, .gate-slim .gate-msg.err { color: var(--text); }
+/* Blue password band: all content in white */
+.gate-slim .tag, .gate-slim .h-lg, .gate-slim p.muted, .gate-slim p a.accent,
+.gate-slim .field input, .gate-slim .field button, .gate-slim .gate-msg, .gate-slim .gate-msg.err { color: #fff; }
+.gate-slim .tag { color: rgba(255,255,255,.85); }
+.gate-slim .field input::placeholder { color: rgba(255,255,255,.75); }
+.gate-slim .field, .gate-slim .field:focus-within { border-bottom-color: #fff; }
+.gate-slim .field button:hover { color: #fff; opacity: .8; }
