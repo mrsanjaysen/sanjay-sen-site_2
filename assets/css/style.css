@@ -1283,3 +1283,12 @@ section.section { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
 .testi .testi-avatars button img, .testi .testi-avatars button:hover img, .testi .testi-avatars button.is-active img { filter: grayscale(1); opacity: 1; }
 /* No highlighted words in testimonials */
 .testi .testi-item blockquote em { color: inherit; font-style: normal; }
+
+/* Testimonials: photo before the name; small dots to switch quotes */
+.testi .testi-item figcaption { display: flex; align-items: center; gap: 14px; }
+.testi .testi-photo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; filter: grayscale(1); flex: none; }
+.testi .testi-who span { padding-left: 0; }
+.testi .testi-wrap { grid-template-columns: 1fr; }
+.testi .testi-avatars { flex-direction: row; gap: 10px; }
+.testi .testi-avatars button, .testi .testi-avatars button:hover { width: 10px; height: 10px; border: 0; background: rgba(255,255,255,.45); outline: 0; transform: none; }
+.testi .testi-avatars button.is-active { background: #fff; }
