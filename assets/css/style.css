@@ -1257,3 +1257,5 @@ section.section { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
 .testi-avatars button { padding: 0; overflow: hidden; }
 .testi-avatars button img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; filter: grayscale(1); opacity: .7; transition: filter .3s, opacity .3s; }
 .testi-avatars button:hover img, .testi-avatars button.is-active img { filter: none; opacity: 1; }
+/* No 01/02 counter on the testimonials, so no indent for it */
+.testi .testi-item blockquote { text-indent: 0; }
