@@ -1281,3 +1281,5 @@ section.section { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
 .testi .testi-item blockquote em { color: var(--text); }
 .testi .testi-item figcaption span { color: rgba(255,255,255,.85); }
 .testi .testi-avatars button img, .testi .testi-avatars button:hover img, .testi .testi-avatars button.is-active img { filter: grayscale(1); opacity: 1; }
+/* No highlighted words in testimonials */
+.testi .testi-item blockquote em { color: inherit; font-style: normal; }
