@@ -1361,3 +1361,5 @@ body.unlocked .led-sec { display: none; }
 .gate-slim .field input::placeholder { color: rgba(255,255,255,.75); }
 .gate-slim .field, .gate-slim .field:focus-within { border-bottom-color: #fff; }
 .gate-slim .field button:hover { color: #fff; opacity: .8; }
+/* Home stats: numbers line up across the row (top-aligned) */
+.stats .stat { justify-content: flex-start; }
