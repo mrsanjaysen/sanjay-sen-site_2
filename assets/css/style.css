@@ -1275,3 +1275,9 @@ section.section { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
 .testi .testi-avatars button.is-active { outline-color: #fff; }
 .testi .testi-avatars button img { opacity: .85; }
 @media (max-width: 900px) { .testi .testi-wrap { padding: 28px 24px 32px; } }
+
+/* Testimonial box: white text, highlight in dark; photos always grey */
+.testi .testi-item blockquote, .testi .testi-item figcaption { color: #fff; }
+.testi .testi-item blockquote em { color: var(--text); }
+.testi .testi-item figcaption span { color: rgba(255,255,255,.85); }
+.testi .testi-avatars button img, .testi .testi-avatars button:hover img, .testi .testi-avatars button.is-active img { filter: grayscale(1); opacity: 1; }
