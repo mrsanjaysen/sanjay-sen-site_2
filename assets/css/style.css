@@ -1363,3 +1363,5 @@ body.unlocked .led-sec { display: none; }
 .gate-slim .field button:hover { color: #fff; opacity: .8; }
 /* Home stats: numbers line up across the row (top-aligned) */
 .stats .stat { justify-content: flex-start; }
+/* Keep the "In conversation" label on one line */
+.video-sec > .tag { white-space: nowrap; }
