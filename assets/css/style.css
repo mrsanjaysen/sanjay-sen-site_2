@@ -1263,3 +1263,15 @@ section.section { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
 /* Testimonials heading: centred like My perspectives, same gap below it; quotes stay left-aligned */
 .testi > .tag { text-align: center; justify-content: center; }
 .testi .testi-wrap { padding-top: 0; padding-bottom: 0; }
+
+/* Testimonials in a blue rounded box that doesn't run edge to edge */
+.testi .testi-wrap { background: var(--accent); border-radius: clamp(20px, 2vw, 28px); max-width: 1200px; margin: 0 auto; padding: clamp(32px, 5vw, 80px); }
+.section.testi { padding-inline: var(--pad); }
+.testi .testi-item blockquote { color: var(--text); }
+.testi .testi-item blockquote em { color: #fff; }
+.testi .testi-item figcaption { color: var(--text); }
+.testi .testi-item figcaption span { color: rgba(17,17,17,.75); }
+.testi .testi-avatars button { border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.25); }
+.testi .testi-avatars button.is-active { outline-color: #fff; }
+.testi .testi-avatars button img { opacity: .85; }
+@media (max-width: 900px) { .testi .testi-wrap { padding: 28px 24px 32px; } }
