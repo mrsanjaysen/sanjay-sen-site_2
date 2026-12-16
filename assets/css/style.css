@@ -1300,3 +1300,6 @@ section.section { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
 .testi .testi-li { display: inline-flex; vertical-align: -3px; margin-left: 6px; color: #fff; opacity: .85; transition: opacity .2s; }
 .testi .testi-li:hover { opacity: 1; }
 .testi .testi-li svg { width: 16px; height: 16px; }
+/* Bigger testimonial photos */
+.testi .testi-photo { width: 72px; height: 72px; }
+@media (max-width: 600px) { .testi .testi-photo { width: 60px; height: 60px; } }
