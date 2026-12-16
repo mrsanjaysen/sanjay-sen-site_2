@@ -1340,3 +1340,17 @@ body.unlocked .led-sec { display: none; }
 /* Slim gate: password field under the heading and message */
 .gate.gate-slim { grid-template-columns: 1fr; align-items: start; gap: clamp(16px, 1.6vw, 22px); }
 .gate-slim .gate-form { justify-self: start; max-width: 460px; }
+
+/* Slim gate on the site blue (same treatment as the AI Practice band) */
+.gate.gate-slim { background: var(--accent); }
+.gate-slim .tag { color: rgba(17,17,17,.6); }
+.gate-slim .h-lg { color: var(--text); }
+.gate-slim p.muted { color: #fff; }
+.gate-slim p a.accent { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+.gate-slim .field { border-bottom-color: rgba(255,255,255,.7); }
+.gate-slim .field:focus-within { border-color: var(--text); }
+.gate-slim .field input { color: var(--text); }
+.gate-slim .field input::placeholder { color: rgba(255,255,255,.9); }
+.gate-slim .field button { color: var(--text); }
+.gate-slim .field button:hover { color: #fff; }
+.gate-slim .gate-msg, .gate-slim .gate-msg.err { color: var(--text); }
