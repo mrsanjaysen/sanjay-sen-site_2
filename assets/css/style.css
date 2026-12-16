@@ -1337,3 +1337,6 @@ body.unlocked .led-sec { display: none; }
 .gate-slim .gate-form > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .gate-slim .field input { font-size: clamp(20px, 1.8vw, 26px); padding: 10px 0; }
 @media (max-width: 900px) { .gate.gate-slim { grid-template-columns: 1fr; align-items: start; gap: 24px; } .gate-slim .gate-form { justify-self: start; } }
+/* Slim gate: password field under the heading and message */
+.gate.gate-slim { grid-template-columns: 1fr; align-items: start; gap: clamp(16px, 1.6vw, 22px); }
+.gate-slim .gate-form { justify-self: start; max-width: 460px; }
