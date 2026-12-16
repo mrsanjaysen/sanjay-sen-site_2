@@ -1313,3 +1313,12 @@ section.section { padding-top: var(--sec-y); padding-bottom: var(--sec-y); }
 /* My story: How I work as a full-width grey band */
 .about-split.no-photo.how-band { background: var(--bg-2); margin-inline: 0; border-top: 0; border-bottom: 0; }
 .about-split.no-photo.how-band .q-hl { color: var(--accent); }
+
+/* My work: What I've led, public rows under the password box */
+body.unlocked .led-sec { display: none; }
+.led-list { border-top: 1px solid var(--line); }
+.led-list > div { display: grid; grid-template-columns: minmax(140px, 1fr) 3fr; gap: var(--gut); padding: clamp(18px, 1.8vw, 26px) 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.led-list dt { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.led-list dd { font-size: clamp(18px, 1.6vw, 24px); line-height: 1.4; letter-spacing: -0.01em; }
+@media (max-width: 700px) { .led-list > div { grid-template-columns: 1fr; gap: 6px; } }
+.led-list { margin-inline: var(--pad); }
