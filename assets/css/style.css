@@ -1383,3 +1383,4 @@ body.unlocked .led-sec { display: none; }
 @media (max-width: 900px) { .cs-cols { grid-template-columns: 1fr; } .cs-col + .cs-col { border-left: 0; padding-left: 0; border-top: 1px solid #E2E2E2; padding-top: 24px; } }
 .cs-col ul { flex: none; align-content: start; }
 .cs-col .btn { margin-top: auto; }
+.cs-box > .h-lg { font-size: clamp(30px, 3.2vw, 52px); }
