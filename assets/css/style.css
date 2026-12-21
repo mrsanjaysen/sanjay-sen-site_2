@@ -1371,3 +1371,15 @@ body.unlocked .led-sec { display: none; }
 .vault-two .vault-banner { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 28px; }
 .vault-two .vault-banner ul { grid-template-columns: 1fr; }
 @media (max-width: 900px) { .vault-two { grid-template-columns: 1fr; } }
+
+/* My work: one Case studies box with a column per company */
+.cs-box { min-height: 0; gap: clamp(24px, 2.4vw, 36px); }
+.cs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gut); position: relative; z-index: 1; }
+.cs-col { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+.cs-col + .cs-col { border-left: 1px solid #E2E2E2; padding-left: var(--gut); }
+.cs-logo { height: 32px; width: auto; }
+.cs-col ul { flex: 1; }
+.cs-col li { font-size: 17px; color: var(--text); }
+@media (max-width: 900px) { .cs-cols { grid-template-columns: 1fr; } .cs-col + .cs-col { border-left: 0; padding-left: 0; border-top: 1px solid #E2E2E2; padding-top: 24px; } }
+.cs-col ul { flex: none; align-content: start; }
+.cs-col .btn { margin-top: auto; }
