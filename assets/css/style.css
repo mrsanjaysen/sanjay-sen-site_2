@@ -1365,3 +1365,9 @@ body.unlocked .led-sec { display: none; }
 .stats .stat { justify-content: flex-start; }
 /* Keep the "In conversation" label on one line */
 .video-sec > .tag { white-space: nowrap; }
+
+/* My work: hireEZ and Intuit case-study cards side by side */
+.vault-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gut); }
+.vault-two .vault-banner { flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 28px; }
+.vault-two .vault-banner ul { grid-template-columns: 1fr; }
+@media (max-width: 900px) { .vault-two { grid-template-columns: 1fr; } }
