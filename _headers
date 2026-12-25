@@ -4,3 +4,5 @@
   Cache-Control: no-cache
 /posts.json
   Cache-Control: no-cache
+/pipeline/*
+  X-Robots-Tag: noindex, nofollow

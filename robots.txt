@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /pipeline/
 
 Sitemap: https://sanjaysen.me/sitemap.xml
