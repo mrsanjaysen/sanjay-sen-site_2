@@ -251,7 +251,7 @@
         setTimeout(() => { unlock(); document.body.classList.remove("leaving"); }, 520);
       } else {
         msg.className = "gate-msg err";
-        msg.textContent = h === null ? "This browser can't check the password here. Open the site over https." : "That password didn't work. It's on my resume, or ask me for it.";
+        msg.textContent = h === null ? "This browser can't check the password here. Open the site over https." : "That password didn't work. Ask me for it.";
         gate.classList.remove("shake"); void gate.offsetWidth; gate.classList.add("shake");
         input.select();
       }
